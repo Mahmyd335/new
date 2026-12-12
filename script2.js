@@ -1,50 +1,106 @@
-const btn1Gos = document.getElementById("btn1-gos")
-const btn2Gos = document.getElementById("btn2-gos")
-const sectionGos = document.getElementById("section-gos")
+const idScreen = document.querySelector(".con-gos");
+const idView = document.getElementById("id-view");
+const idFields = document.getElementById("section-gos");
+const idSheet = document.getElementById("window-gos");
+const idNotice = document.getElementById("id-notice");
+const idTabs = idScreen.querySelectorAll(".id-tabs button");
+const presentPhoto = document.getElementById("footerBtn1-gos");
+const sharePhoto = document.getElementById("footerBtn2-gos");
+const shareFields = document.getElementById("footerBtn3-gos");
+let noticeTimer;
 
-btn2Gos.addEventListener('click', () => {
-  btn2Gos.style.background = 'white'
-  btn1Gos.style.background = '#ebebeb'
-  btn2Gos.style.zIndex = '1'
-  btn1Gos.style.zIndex = '0'
-  setTimeout(() => {
-    sectionGos.style.display = 'block'
-  }, 40)
-})
+function notifyDocument(message) {
+  clearTimeout(noticeTimer);
+  idNotice.textContent = message;
+  if (message) noticeTimer = setTimeout(() => idNotice.textContent = "", 2400);
+}
 
-btn1Gos.addEventListener('click', () => {
-  btn1Gos.style.background = 'white'
-  btn2Gos.style.background = '#ebebeb'
-  btn1Gos.style.zIndex = '1'
-  btn2Gos.style.zIndex = '0'
-  setTimeout(() => {
-    sectionGos.style.display = 'none'
-  }, 40)
-})  
+function showDocumentFields(show) {
+  idScreen.classList.toggle("show-fields", show);
+  idView.inert = show;
+  idFields.inert = !show;
+  presentPhoto.hidden = sharePhoto.hidden = show;
+  shareFields.hidden = !show;
+  idTabs[0].setAttribute("aria-pressed", String(!show));
+  idTabs[1].setAttribute("aria-pressed", String(show));
+  notifyDocument("");
+}
 
-
-const footerBtn1Gos = document.getElementById("footerBtn1-gos");
-const windGos = document.getElementById("window-gos");
-const closeBtnGos = document.getElementById("closeBtnGos");
-
-footerBtn1Gos.addEventListener("click", () => {
-  windGos.style.display = "flex";
-
-  windGos.classList.remove("active");
-  void windGos.offsetWidth;
-  windGos.classList.add("active");
+idTabs[0].onclick = () => showDocumentFields(false);
+idTabs[1].onclick = () => showDocumentFields(true);
+const sampleNumber = document.getElementById("id-sample-number");
+let presentationTimer;
+presentPhoto.onclick = () => {
+  if (idSheet.open) return;
+  clearTimeout(presentationTimer);
+  let nextNumber;
+  do {
+    nextNumber = getRandomNumberString(6);
+  } while (nextNumber === sampleNumber.textContent);
+  sampleNumber.textContent = nextNumber;
+  idSheet.classList.add("loading");
+  idSheet.showModal();
+  presentationTimer = setTimeout(() => idSheet.classList.remove("loading"), 550);
+};
+idSheet.addEventListener("close", () => {
+  if (idSheet.open) return;
+  clearTimeout(presentationTimer);
+  idSheet.classList.remove("loading");
+});
+idSheet.addEventListener("touchstart", event => event.stopPropagation());
+document.getElementById("closeBtnGos").onclick = () => idSheet.close();
+idSheet.addEventListener("click", event => {
+  if (event.target === idSheet && event.clientY < idSheet.getBoundingClientRect().top) idSheet.close();
 });
 
-closeBtnGos.addEventListener("click", () => {
-  windGos.classList.remove("active");
+for (const row of idFields.querySelectorAll(".section2-block-gos")) {
+  const input = row.querySelector("input");
+  const label = row.querySelector("p").textContent;
+  input.setAttribute("aria-label", label);
+  const copy = row.querySelector("button");
+  copy.setAttribute("aria-label", "Скопировать " + label);
+  copy.onclick = async () => {
+    if (!input.value.trim()) return notifyDocument("Поле не заполнено");
+    try {
+      await navigator.clipboard.writeText(input.value);
+      notifyDocument("Скопировано");
+    } catch {
+      input.focus();
+      input.select();
+      notifyDocument("Выберите «Скопировать»");
+    }
+  };
+}
 
-  setTimeout(() => {
-    windGos.style.display = "none";
-  }, 500);
-});
+async function shareDocument(data) {
+  try {
+    if (!navigator.share || (navigator.canShare && !navigator.canShare(data))) {
+      return notifyDocument("Отправка недоступна в этом браузере");
+    }
+    await navigator.share(data);
+  } catch (error) {
+    if (error.name !== "AbortError") notifyDocument("Не удалось отправить");
+  }
+}
 
+sharePhoto.onclick = async () => {
+  const image = document.getElementById("docImg1");
+  if (!image.src.startsWith("data:image/")) return notifyDocument("Сначала добавьте фото");
+  try {
+    const blob = await (await fetch(image.src)).blob();
+    const file = new File([blob], "photo.jpg", { type: blob.type });
+    await shareDocument({ files: [file] });
+  } catch {
+    notifyDocument("Не удалось открыть фото");
+  }
+};
 
-const text4Gos = document.querySelector(".text4-gos");
+shareFields.onclick = () => {
+  const text = Array.from(idFields.querySelectorAll("input"), field => field.value.trim())
+    .filter(Boolean).join("\n");
+  if (text) shareDocument({ text });
+  else notifyDocument("Заполните реквизиты");
+};
 
 function getRandomDigit() {
   return Math.floor(Math.random() * 10);
@@ -58,78 +114,7 @@ function getRandomNumberString(length) {
   return result;
 }
 
-footerBtn1Gos.addEventListener("click", () => {
-  const length = text4Gos.textContent.length;
-  text4Gos.textContent = getRandomNumberString(length);
-});
-
-
-const footerBtn2Gos = document.getElementById("footerBtn2-gos");
-
-footerBtn2Gos.addEventListener("click", async () => {
-  if (navigator.share && navigator.canShare) {
-    try {
-      const response = await fetch("090124552135-20251219143643327.pdf");
-      const blob = await response.blob();
-      const file = new File([blob], "example.pdf", {
-        type: "application/pdf"
-      });
-
-      if (navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          title: "Поделиться PDF",
-          files: [file]
-        });
-      } else {
-        alert("Ваш браузер не поддерживает отправку файлов");
-      }
-    } catch (err) {
-      console.error("Ошибка при шаринге PDF:", err);
-    }
-  } else {
-    alert("Ваш браузер не поддерживает Web Share API");
-  }
-});
-
-
-const footerBtn3Gos = document.getElementById("footerBtn3-gos");
-
-const shareTextGos =
-`Мұрат Мирас Манасұлы
-040124552135
-24.01.2004
-16.10.2020
-17.10.2030`;
-
-function getShareTextGos() {
-  const curInputs = document.querySelectorAll('.block-text2-gos');
-  if (curInputs.length >= 5) {
-    const lines = [];
-    curInputs.forEach(inp => {
-      if (inp.value && inp.value.trim()) lines.push(inp.value.trim());
-    });
-    if (lines.length > 0) return lines.join('\n');
-  }
-  return shareTextGos;
-}
-
-footerBtn3Gos.addEventListener("click", async () => {
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title: 'Поделиться текстом',
-        text: getShareTextGos()
-      });
-    } catch (err) {
-      console.error('Ошибка при попытке поделиться:', err);
-    }
-  } else {
-    alert('Ваш браузер не поддерживает Web Share API');
-  }
-});
-
-
-const zoomAreaGos = document.querySelector('.con-section-gos');
+const zoomAreaGos = document.querySelector('.doc-photo-wrap');
 
 let scaleGos = 1;
 let startDistanceGos = 0;
@@ -181,63 +166,42 @@ function getDistance(t1, t2) {
 
 
 
-document.getElementById("btn-gos").addEventListener("click", function(){
+const idLoader = document.getElementById("loader-screen");
+const idIntro = document.getElementById("pre-section");
+const idBar = idLoader.querySelector(".loader-bar");
+let idTimers = [];
 
-	let loader = document.getElementById("loader-screen");
-	let bar = document.querySelector(".loader-bar");
-	let pre = document.getElementById("pre-section");
-	let page = document.querySelector(".con-gos");
+function dismissDocument() {
+  idTimers.forEach(clearTimeout);
+  idTimers = [];
+  idScreen.classList.remove("show");
+  idLoader.classList.remove("show");
+  idIntro.style.display = "none";
+  idIntro.classList.remove("id-intro");
+  notifyDocument("");
+}
 
-	/* СБРОС СОСТОЯНИЯ */
-
-	bar.style.width = "0%";
-	loader.classList.remove("show");
-	page.classList.remove("show");
-	pre.style.display = "none";
-
-
-	/* выезжает белый экран */
-
-	setTimeout(()=>{
-		loader.classList.add("show");
-	}, 80);
-
-
-	/* запуск загрузки */
-
-	setTimeout(()=>{
-		bar.style.width = "100%";
-	},400);
-
-
-	/* показывается pre-section */
-
-	setTimeout(()=>{
-		pre.style.display = "block";
-	},900);
-
-
-	/* открывается основная страница */
-
-	setTimeout(()=>{
-		page.classList.add("show");
-	},1500);
-
-});
-
-
-document.getElementById("x-gos").addEventListener("click", function(){
-	setTimeout(()=>{
-		let loader = document.getElementById("loader-screen");
-		let pre = document.getElementById("pre-section");
-		let page = document.querySelector(".con-gos");
-
-		page.classList.remove("show");
-		loader.classList.remove("show");
-		pre.style.display = "none";
-	}, 75);
-});
-
+document.getElementById("btn-gos").onclick = () => {
+  dismissDocument();
+  showDocumentFields(false);
+  scaleGos = 1;
+  zoomAreaGos.style.transform = "";
+  idFields.scrollTop = 0;
+  idBar.style.width = "0%";
+  idLoader.classList.add("show");
+  idIntro.classList.add("id-intro");
+  idTimers = [
+    setTimeout(() => idBar.style.width = "100%", 100),
+    setTimeout(() => idIntro.style.display = "block", 850),
+    setTimeout(() => {
+      idScreen.classList.add("show");
+      idIntro.style.display = "none";
+    }, 1750),
+    setTimeout(() => idLoader.classList.remove("show"), 2350)
+  ];
+};
+document.getElementById("x-gos").onclick = dismissDocument;
+document.getElementById("id-intro-close").onclick = dismissDocument;
 
 // Открытие экрана студенческого билета с анимацией загрузки
 const btnStudent = document.getElementById("btn-student");

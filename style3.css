@@ -16,7 +16,7 @@
 
 .msg-header {
   background: white;
-  padding: 20px 16px 54px;
+  padding: 20px 16px 44px;
   text-align: center;
   line-height: 24px;
 }
@@ -445,7 +445,7 @@
 /* Фикс: убрать скролл страницы сообщений под footer */
 .page-screen {
   bottom: 0 !important;
-  padding-bottom: 10vh;
+  padding-bottom: var(--footer-height);
 }
 
 /* Плавающая кнопка прокрутки вниз (как в правом нижнем углу на фото) */
@@ -981,6 +981,31 @@
   outline-offset: -2px;
 }
 
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+body { padding-top: var(--safe-top); }
+.header, .page-screen, .chat-screen { top: var(--safe-top); }
+.section-filters, .launch-preview {
+  top: calc(var(--safe-top) + var(--home-header-height));
+}
+.next-window { top: var(--safe-top); }
+#moy-bank-window, .con-gos, .con-student, .qr-screen, #pinPanel {
+  top: var(--safe-top);
+  height: calc(100vh - var(--safe-top));
+}
+@media (display-mode: standalone) {
+  /* Keep white status icons readable on the light screens below the Gold dialog. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--safe-top);
+    background: #333338;
+    pointer-events: none;
+    z-index: 10001;
+  }
+}
 .gold-details {
   box-sizing:border-box;
   position:fixed;
@@ -1005,7 +1030,7 @@
 .gold-shell:focus {outline:none}
 .gold-shell {
   --pad:clamp(14px,4.55vw,24px);
-  --bar:calc(48px + env(safe-area-inset-top));
+  --bar:calc(48px + var(--safe-top));
   --row:clamp(55px,16.9vw,74px);
   --gold:linear-gradient(90deg,#e6bb70,#e6b363 65%,#eac37e);
   max-width:640px;
@@ -1022,7 +1047,7 @@
   align-items:center;
   justify-content:space-between;
   height:var(--bar);
-  padding:env(safe-area-inset-top) var(--pad) 0;
+  padding:var(--safe-top) var(--pad) 0;
   background:var(--gold);
   color:white;
 }
@@ -1181,7 +1206,7 @@
   position: sticky;
   top: 0;
   background: white;
-  padding: env(safe-area-inset-top) 14px 6px;
+  padding: 0 14px 6px;
   z-index: 1;
 }
 .tr-heading, .tr-tabs, .tr-menu summary, #tr-frequent button, .tr-row {
@@ -1399,6 +1424,10 @@
   from { transform: translate3d(100%, 0, 0); }
   to { transform: none; }
 }
+#page-messages, #page-services {
+  transition: none;
+  transform: none;
+}
 .gold-details[open] {
   animation: page-slide-in 320ms cubic-bezier(.32,.72,0,1);
 }
@@ -1439,8 +1468,7 @@
 }
 .launch-preview {
   z-index: 21;
-  top: max(52px, 6.8vh);
-  bottom: 10vh;
+  bottom: var(--footer-height);
   padding: 1vh 4vw;
   animation-delay: 2.35s;
   --placeholder: #efeff1;
@@ -1523,17 +1551,13 @@
 
 /* Keep the real layout and controls in place during short section previews. */
 @media (prefers-reduced-motion: no-preference) {
-  :where(.msg-list, .srv-grid, .srv-partners-list, .srv-user-row, .bank-card,
+  :where(.bank-card,
          .tr-menu, #tr-frequent, .tr-day,
-         .msg-bubble, .msg-bubble-income, .product-card, .section2, .section3, .section4) {
+         .msg-bubble, .msg-bubble-income, .product-card) {
     position: relative;
   }
 
   :is(
-    .page-open .msg-list,
-    .page-open .srv-user-row,
-    .page-open .srv-grid,
-    .page-open .srv-partners-list,
     .page-open .tr-menu,
     .page-open #tr-frequent,
     #page-transfers.page-open .tr-day,
@@ -1541,13 +1565,9 @@
     .chat-open .msg-bubble,
     .chat-open .msg-bubble-income,
     .bank-screen.show .bank-card,
-    .next-window.show .section1-wind,
-    .next-window.show .section2-wind,
+    .next-window.show:not(.gov-ready) .gov-panels,
     .qr-screen.show .qr-viewport,
-    .preview-shop .product-row:nth-child(-n+3) .product-card,
-    .preview-home > .section2,
-    .preview-home > .section3,
-    .preview-home > .section4
+    .preview-shop .product-row:nth-child(-n+3) .product-card
   )::before {
     content: "";
     position: absolute;
@@ -1561,16 +1581,13 @@
       repeating-linear-gradient(transparent 0 17px, #ededf0 17px 29px, transparent 29px 64px) 66px 0 / 44% 64px repeat-y,
       repeating-linear-gradient(transparent 0 36px, #f3f3f5 36px 45px, transparent 45px 64px) 66px 0 / 30% 64px repeat-y,
       white);
-    animation: section-reveal 520ms ease-out;
+    animation: section-reveal var(--section-load-time, 520ms) ease-out;
   }
-  .srv-grid, .section2 {
-    --preview-pattern:
-      radial-gradient(circle at 50% 38%, #eeeef1 17px, transparent 18px) 0 0 / 25% 10vh,
-      linear-gradient(90deg, white 18%, transparent 18% 82%, white 82%) 0 0 / 25% 10vh,
-      linear-gradient(transparent 68%, #eeeef1 68% 80%, transparent 80%) 0 0 / 100% 10vh,
-      white;
+  .gov-panels { --section-load-time: 2s; }
+  #next-window.show:not(.gov-ready) .gov-panels::before {
+    pointer-events: auto;
   }
-  .product-card, .section4 {
+  .product-card {
     --preview-pattern:
       linear-gradient(#eeeef1 0 0) center top / 96% 60% no-repeat,
       linear-gradient(#eeeef1 0 0) 6% 70% / 56% 12px no-repeat,
@@ -1585,11 +1602,12 @@
     position: fixed;
     inset: 0;
     z-index: 6;
+    overflow: hidden;
     max-width: 640px;
     margin: auto;
     visibility: hidden;
     touch-action: none;
-    background: #f5f5f7;
+    background: linear-gradient(#e6b363 0 var(--safe-top), #f5f5f7 var(--safe-top));
     animation: section-reveal 750ms ease-out;
   }
   .gold-preview::before {

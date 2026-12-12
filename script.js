@@ -143,6 +143,7 @@ faceIdSetup.addEventListener("close", completeAccess);
 // ---------- ОТКРЫТИЕ ОКОН (С МЯГКОЙ ЗАДЕРЖКОЙ И ПЛАВНОСТЬЮ) ----------
 function openGos(){
   setTimeout(() => {
+    nextWindow.classList.remove("gov-ready");
     nextWindow.classList.add("show");
   }, 75);
 }
@@ -202,6 +203,11 @@ if (goldDetail) {
   const formatDate = new Intl.DateTimeFormat("ru-KZ", { day: "numeric", month: "long" });
 
   const summary = goldDetail.querySelector(".gold-summary");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const defaultTheme = themeColor.content;
+  goldDetail.addEventListener("close", () => {
+    if (!goldDetail.open) themeColor.content = defaultTheme;
+  });
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   goldDetail.addEventListener("scroll", () => {
     goldDetail.classList.toggle("gold-compact", goldDetail.scrollTop >= summary.offsetHeight - 20);
@@ -476,6 +482,7 @@ if (goldDetail) {
       filterGoldOperations();
       goldDetail.querySelector(".gold-mini small").textContent = document.getElementById("gold-balance").textContent;
       goldDetail.showModal();
+      themeColor.content = "#e6b363";
       showGoldTab(tabs[0]);
     });
   });
@@ -731,6 +738,7 @@ arrowBank.onclick = () => closeBank();
 const backActions = new Map([
   [pinPanel, () => pinCloseBtn?.click()],
   [nextWindow, closeGos],
+  [document.getElementById("section2-wind"), () => document.getElementById("gov-history-back").click()],
   [bankWindow, closeBank],
   [qrScreen, closeQR],
   [goldDetail, () => document.getElementById("gold-back").click()],
@@ -746,7 +754,7 @@ const backActions = new Map([
 let swipeStart;
 document.addEventListener("touchstart", event => {
   swipeStart = null;
-  if (event.touches.length !== 1 || event.target.closest("input, textarea, select, .window-gos")) return;
+  if (event.touches.length !== 1 || event.target.closest("input:not(#section-gos input[readonly]), textarea, select, .window-gos, .id-sheet")) return;
   const point = event.touches[0];
   for (let node = event.target; node; node = node.parentElement) {
     if (backActions.has(node)) {
@@ -765,9 +773,17 @@ document.addEventListener("touchend", event => {
   const dx = event.changedTouches[0].clientX - x;
   const dy = event.changedTouches[0].clientY - y;
   if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+  if (screen === nextWindow && x > 36 && x < window.innerWidth - 24) return;
   if (dx < 0 && x >= window.innerWidth - 24) {
     backActions.get(screen)();
     return;
+  }
+  if (screen.classList.contains("con-gos") && x > 36) {
+    const tab = screen.querySelector(dx < 0 ? "#btn2-gos" : "#btn1-gos");
+    if (tab.getAttribute("aria-pressed") !== "true") {
+      tab.click();
+      return;
+    }
   }
   if (screen === goldDetail && (dx < 0 || x > 36)) {
     const active = screen.querySelector('[role="tab"][aria-selected="true"]');
@@ -833,34 +849,177 @@ document.getElementById("qr-torch-btn").addEventListener("click", async () => {
 });
 
 
-// ---------- GOC TABS (из оригинального script.js) ----------
-const btn1Wind = document.getElementById("btn1-wind")
-const btn2Wind = document.getElementById("btn2-wind")
-const section1Wind = document.getElementById("section1-wind")
-const section2Wind = document.getElementById("section2-wind")
+function initGovServices(screen) {
+  const feed = screen.querySelector(".section1-wind");
+  const history = screen.querySelector(".section2-wind");
+  const nav = screen.querySelector(".gov-categories");
+  const list = screen.querySelector("#gov-list");
+  const search = screen.querySelector("#gos-search");
+  const docs = screen.querySelector(".gov-documents");
+  const categories = [
+    ["Популярные", "Популярные услуги", "📣", [
+      ["Стать самозанятым", "Открыть счёт и начать принимать оплату в Kaspi.kz"],
+      ["Переоформление автомобиля"], ["Прописка", "Временная и постоянная"], ["Замена водительских прав"]
+    ]],
+    ["Справки", "Справки", "📄", [
+      ["Справки по недвижимости", "О наличии или отсутствии недвижимости и обременений"],
+      ["Социальные справки", "Пенсии, пособия и адресная социальная помощь"],
+      ["Медицинские справки", "Наркодиспансер, тубдиспансер и психдиспансер"],
+      ["Справка о несудимости"]
+    ]],
+    ["Авто", "Авто", "🚗", [["Переоформление автомобиля"], ["Замена водительских прав"], ["Штрафы"]]],
+    ["Жилье", "Жилье", "🏠", [["Проверка прописки"], ["Прописка", "Временная и постоянная"], ["Снятие с прописки"], ["Справки по недвижимости"]]],
+    ["Семья", "Семья", "👪", [["Регистрация рождения ребёнка"], ["Подача заявления на брак"], ["Очередь в детский сад"]]],
+    ["Здоровье", "Здоровье", "❤️", [["Прикрепление к медорганизации"], ["Проверка прикрепления к медорганизации"], ["Медицинские справки"]]],
+    ["Пособия", "Пособия и выплаты", "💸", [["Выплата по беременности"], ["Пособия на ребёнка"], ["Выплаты при потере работы"]]],
+    ["Бизнес", "Бизнес", "💼", [["Регистрация ИП"], ["Изменение реквизитов ИП"], ["Стать самозанятым"]]],
+    ["Платежи", "Платежи", "💳", [["Проверка статуса застрахованности", "Статус ОСМС"], ["Взносы на медстрахование"], ["Добровольные пенсионные взносы"], ["Отчисления для самозанятых"], ["Штрафы"], ["Платежи для ИП"]]],
+    ["Другие", "Другие", "•••", [["Общественные организации"], ["Закон и порядок", "Обращение в полицию"]]]
+  ];
+  const serviceIcons = [
+    [/авто|прав|штраф/i, "M3 15v-4l3-6h12l3 6v4M3 11h18v7H3zM6 14h2m8 0h2M5 18v2m14-2v2"],
+    [/пропис|недвижим/i, "M2 11l10-8 10 8M5 10v11h14V10M10 21v-7h4v7"],
+    [/самозанят|ИП|брак|ребён|организаци/i, "M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21v-2q0-6 8-6M13 15h9v6h-9zM16 15v-2h3v2"],
+    [/мед|здоров|беремен/i, "M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"],
+    [/выплат|взнос|платеж|отчислен/i, "M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M2 10h20M6 15h5"]
+  ];
+  const groups = categories.map(([label, heading, symbol, services], index) => {
+    const button = document.createElement("button");
+    const icon = document.createElement("span");
+    icon.setAttribute("aria-hidden", "true");
+    if (index < 4) {
+      const image = document.createElement("img");
+      image.src = "./img/gos/image " + (index + 1) + ".png";
+      image.alt = "";
+      icon.append(image);
+    } else icon.textContent = symbol;
+    button.append(icon, label);
+    nav.append(button);
+    const group = document.createElement("div");
+    group.className = "gov-group";
+    const title = document.createElement("h2");
+    title.textContent = heading;
+    group.append(title);
+    for (const [name, subtitle] of services) {
+      const row = document.createElement("details");
+      const summary = document.createElement("summary");
+      const text = document.createElement("span");
+      text.textContent = name;
+      if (subtitle) {
+        const small = document.createElement("small");
+        small.textContent = subtitle;
+        text.append(small);
+      }
+      const note = document.createElement("p");
+      note.textContent = "В демоверсии доступен только просмотр каталога.";
+      const iconPath = serviceIcons.find(([pattern]) => pattern.test(name))?.[1];
+      if (iconPath) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        const path = document.createElementNS(svg.namespaceURI, "path");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        path.setAttribute("d", iconPath);
+        svg.append(path);
+        summary.append(svg);
+      }
+      summary.append(text);
+      row.append(summary, note);
+      group.append(row);
+    }
+    list.append(group);
+    button.addEventListener("click", () => {
+      feed.scrollTop = group.offsetTop - nav.offsetHeight;
+      highlight(button);
+    });
+    return { group, button };
+  });
 
-btn2Wind.addEventListener('click', () => {
-  btn2Wind.style.background = 'white'
-  btn1Wind.style.background = '#ebebeb'
-  btn2Wind.style.zIndex = '1'
-  btn1Wind.style.zIndex = '0'
-  setTimeout(() => {
-    section1Wind.style.display = 'none'
-    section2Wind.style.display = 'block'
-  }, 40)
-})
+  let current;
+  function highlight(button) {
+    if (current === button) return;
+    current?.removeAttribute("aria-current");
+    current = button;
+    if (!button) return;
+    button.setAttribute("aria-current", "true");
+    nav.scrollLeft = button.offsetLeft - (nav.clientWidth - button.offsetWidth) / 2;
+  }
+  function syncCategory() {
+    const visible = groups.filter(item => !item.group.hidden);
+    const atEnd = feed.scrollTop > 0 && feed.scrollTop + feed.clientHeight >= feed.scrollHeight - 2;
+    let active = visible[0];
+    for (const item of visible) {
+      if (atEnd || item.group.offsetTop <= feed.scrollTop + nav.offsetHeight + 2) active = item;
+    }
+    highlight(active?.button);
+  }
+  feed.addEventListener("scroll", syncCategory, { passive: true });
+  highlight(groups[0].button);
+  const normalize = value => value.toLowerCase().replaceAll("ё", "е").trim();
+  search.addEventListener("input", () => {
+    const query = normalize(search.value);
+    docs.hidden = Boolean(query);
+    for (const { group, button } of groups) {
+      const rows = Array.from(group.querySelectorAll("details"));
+      const matchesGroup = normalize(group.querySelector("h2").textContent).includes(query);
+      for (const row of rows) {
+        row.hidden = !matchesGroup && !normalize(row.querySelector("summary").textContent).includes(query);
+      }
+      group.hidden = button.hidden = rows.every(row => row.hidden);
+    }
+    nav.hidden = !groups.some(item => !item.group.hidden);
+    screen.querySelector("#gov-empty").hidden = !nav.hidden;
+    feed.scrollTop = 0;
+    syncCategory();
+  });
+  screen.querySelector("#gov-all-docs").onclick = event => {
+    const expanded = docs.classList.toggle("expanded");
+    event.currentTarget.setAttribute("aria-expanded", String(expanded));
+    event.currentTarget.textContent = expanded ? "Свернуть" : "Все документы";
+  };
+  screen.querySelector("#btn-passport").onclick = () => {
+    const note = screen.querySelector("#gov-passport-note");
+    note.hidden = !note.hidden;
+  };
+  const tabs = screen.querySelector(".gov-tabs");
+  const requests = screen.querySelector("#gov-requests");
+  const servicesTab = screen.querySelector("#btn1-wind");
+  const requestsTab = screen.querySelector("#btn2-wind");
+  function selectRequests(selected) {
+    screen.classList.add("gov-ready");
+    screen.classList.toggle("show-requests", selected);
+    servicesTab.setAttribute("aria-pressed", String(!selected));
+    requestsTab.setAttribute("aria-pressed", String(selected));
+    feed.inert = selected;
+    requests.inert = !selected;
+  }
+  servicesTab.onclick = () => {
+    if (!feed.inert) feed.scrollTop = 0;
+    selectRequests(false);
+  };
+  requestsTab.onclick = () => selectRequests(true);
+  const historyButton = screen.querySelector("#gov-history-open");
+  const back = screen.querySelector("#gov-history-back");
+  function showHistory(open) {
+    history.inert = !open;
+    history.classList.toggle("is-open", open);
+    requests.inert = open;
+    tabs.inert = open;
+    screen.querySelector(".gov-top").inert = open;
+    (open ? back : historyButton).focus({ preventScroll: true });
+  }
+  historyButton.onclick = () => showHistory(true);
+  back.onclick = () => showHistory(false);
+  screen.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !history.inert) showHistory(false);
+  });
+  document.querySelector(".footer").addEventListener("click", () => {
+    if (!screen.classList.contains("show")) return;
+    if (!history.inert) showHistory(false);
+    screen.classList.remove("show");
+  });
+}
 
-btn1Wind.addEventListener('click', () => {
-  btn1Wind.style.background = 'white'
-  btn2Wind.style.background = '#ebebeb'
-  btn1Wind.style.zIndex = '1'
-  btn2Wind.style.zIndex = '0'
-  setTimeout(() => {
-    section1Wind.style.display = 'block'
-    section2Wind.style.display = 'none'
-  }, 40)
-})
-
+initGovServices(document.getElementById("next-window"));
 
 // ======== НАВИГАЦИЯ ВКЛАДОК ========
 document.addEventListener('DOMContentLoaded', function () {
@@ -883,11 +1042,10 @@ document.addEventListener('DOMContentLoaded', function () {
   let previewTimer;
   function setActiveTab(name, destination = name) {
     clearTimeout(previewTimer);
-    document.body.classList.remove('preview-home', 'preview-shop');
-    if (name === 'home') {
-      const preview = destination === 'shop' ? 'preview-shop' : 'preview-home';
-      document.body.classList.add(preview);
-      previewTimer = setTimeout(() => document.body.classList.remove(preview), 650);
+    document.body.classList.remove('preview-shop');
+    if (destination === 'shop') {
+      document.body.classList.add('preview-shop');
+      previewTimer = setTimeout(() => document.body.classList.remove('preview-shop'), 650);
     }
     allTabBtns.forEach(p => p.style.color = '');
 
@@ -899,11 +1057,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (tabs.services) tabs.services.querySelector('p').style.color = 'red';
     }
 
-    setTimeout(() => {
-      Object.values(pages).forEach(p => p && p.classList.remove('page-open'));
-      if (name === 'messages' && pages.messages) pages.messages.classList.add('page-open');
-      if (name === 'services' && pages.services) pages.services.classList.add('page-open');
-    }, 60);
+    for (const [key, page] of Object.entries(pages)) {
+      page?.classList.toggle('page-open', key === name);
+    }
   }
 
   window.setActiveTab = setActiveTab;
