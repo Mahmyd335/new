@@ -18,13 +18,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link href="./Kaspi.kz_files/css2" rel="stylesheet">
+  <link rel="preload" as="image" href="./img/kaspi.png">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" type="text/css" href="./style.css?v=28">
+  <link rel="stylesheet" type="text/css" href="./style.css?v=47">
   <link rel="stylesheet" type="text/css" href="./style2.css?v=27">
-  <link rel="stylesheet" type="text/css" href="./style3.css?v=27">
+  <link rel="stylesheet" type="text/css" href="./style3.css?v=64">
   <script>
     // Перерегистрируем SW если уже есть старый
     if ('serviceWorker' in navigator) {
@@ -37,6 +37,18 @@
   </script>
 </head>
 <body>
+  <div class="launch-cover" aria-hidden="true">
+    <div class="launch-logo"><img src="./img/kaspi.png" alt="" fetchpriority="high"></div>
+  </div>
+  <div class="launch-preview" aria-hidden="true">
+    <div class="launch-banners"><i></i><i></i><i></i></div>
+    <div class="launch-services">
+      <i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i>
+    </div>
+    <div class="launch-offers"><i></i><i></i><i></i><i></i></div>
+    <div class="launch-products"><i></i><i></i><i></i></div>
+  </div>
 
 	<div class="header">
 		<div class="search-box">
@@ -82,7 +94,7 @@
 				<img src="./img/image%203.png">
 				<p>Платежи</p>
 			</div>
-			<div class="box">
+			<div class="box" id="btn-transfers" role="button" tabindex="0">
 				<img src="./img/image%204.png">
 				<p>Переводы</p>
 			</div>
@@ -134,66 +146,342 @@
 
 	<section class="section4">
 		<div class="section4-header">
-			<span class="section4-title">Вы недавно смотрели</span>
+			<h2 class="section4-title" id="recently-viewed-title">Вы недавно смотрели</h2>
 		</div>
-		<div class="section4-scroll">
+		<div class="section4-scroll" role="region" aria-labelledby="recently-viewed-title" tabindex="0">
 			<div class="box4-new">
 				<div class="box4-img-wrap">
-					<img src="./img/image%2036.png">
+					<img src="./img/image%2036.png" alt="">
 				</div>
 				<div class="box4-info">
 					<p class="box4-price">699 000 ₸</p>
-					<p class="box4-bonus-price">297 788 ₸ <span>с Бонусами</span></p>
 					<p class="box4-name">PIXEL i5-10400F / RTX 3060 12 Гб / 16 Гб / 0 Гб SSD 512 Гб / Win 10</p>
 					<div class="box4-rating">
-						<span class="box4-stars">★</span>
 						<span class="box4-score">4.8</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
 						<span class="box4-count">(15)</span>
 					</div>
 				</div>
 			</div>
 			<div class="box4-new">
 				<div class="box4-img-wrap">
-					<img src="./img/image%2037.png">
+					<img src="./img/image%2037.png" alt="">
 				</div>
 				<div class="box4-info">
 					<p class="box4-price">102 450 ₸</p>
-					<p class="box4-bonus-price">97 328 ₸ <span>с Бонусами</span></p>
 					<p class="box4-name">Монитор 27" Xiaomi Redmi G27Q 240Hz P27QDA-RG черный</p>
 					<div class="box4-rating">
-						<span class="box4-stars">★</span>
 						<span class="box4-score">4.4</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
 						<span class="box4-count">(14)</span>
 					</div>
 				</div>
 			</div>
 			<div class="box4-new">
 				<div class="box4-img-wrap">
-					<img src="./img/image%2038.png">
+					<img src="./img/image%2038.png" alt="">
 				</div>
 				<div class="box4-info">
 					<p class="box4-price">62 990 ₸</p>
-					<p class="box4-bonus-price">61 101 ₸ <span>с Бонусами</span></p>
 					<p class="box4-name">Мышь Logitech G Pro X Superlight 2 черный</p>
 					<div class="box4-rating">
-						<span class="box4-stars">★</span>
 						<span class="box4-score">4.9</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
 						<span class="box4-count">(97)</span>
 					</div>
 				</div>
 			</div>
 			<div class="box4-new">
 				<div class="box4-img-wrap">
-					<img src="./img/image%2039.png">
+					<img src="./img/image%2039.png" alt="">
 				</div>
 				<div class="box4-info">
 					<p class="box4-price">83 340 ₸</p>
-					<p class="box4-bonus-price">80 840 ₸ <span>с Бонусами</span></p>
 					<p class="box4-name">Наушники Logitech G PRO X 981-000818 черный</p>
 					<div class="box4-rating">
-						<span class="box4-stars">★</span>
 						<span class="box4-score">5.0</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
 						<span class="box4-count">(39)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="./img/shop/img%201.png" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">779 990 ₸</p>
+					<p class="box4-name">Apple iPhone 17 Pro Max 256 ГБ Cosmic Orange</p>
+					<div class="box4-rating">
+						<span class="box4-score">5.0</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(1150)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://gadgetstore.kz/wa-data/public/shop/products/15/09/915/images/2629/2629.0x250.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">134 900 ₸</p>
+					<p class="box4-name">Apple Watch SE GPS 40 мм Starlight</p>
+					<div class="box4-rating">
+						<span class="box4-score">4.8</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(67)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/293241_1a.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">279 990 ₸</p>
+					<p class="box4-name">Телевизор Samsung UE55U8000FUXKZ</p>
+					<div class="box4-rating">
+						<span class="box4-score">5.0</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(62)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/stiralnaya_mashina_lg_f2y1ns3w_288611_01.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">174 990 ₸</p>
+					<p class="box4-name">Стиральная машина LG F2Y1NS3W</p>
+					<div class="box4-rating">
+						<span class="box4-score">4.8</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(86)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/278198_1z.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">59 990 ₸</p>
+					<p class="box4-name">Пылесос Tefal Compact Power XXL TW-4B25EA</p>
+					<div class="box4-rating">
+						<span class="box4-score">4.8</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(22)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/naushniki_marshall_major_5_black_287796_01.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">59 890 ₸</p>
+					<p class="box4-name">Наушники Marshall Major V Black</p>
+					<div class="box4-rating">
+						<span class="box4-score">4.8</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(47)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/297926__1___.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">189 890 ₸</p>
+					<p class="box4-name">Samsung Galaxy Tab S10 Lite 128 ГБ</p>
+					<div class="box4-rating">
+						<span class="box4-score">5.0</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(4)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/297948_1.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">194 990 ₸</p>
+					<p class="box4-name">Холодильник Midea MDRB457FGF01ID</p>
+					<div class="box4-rating">
+						<span class="box4-score">5.0</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(4)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/302623_1.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">909 990 ₸</p>
+					<p class="box4-name">Apple iPhone 18 Pro Max 256 ГБ Burgundy</p>
+					<div class="box4-rating">
+						<span class="box4-score">5.0</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(44)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/301027_1.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">549 990 ₸</p>
+					<p class="box4-name">Игровой ноутбук ASUS TUF Gaming 15</p>
+					<div class="box4-rating">
+						<span class="box4-score">5.0</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(1)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/298707_1.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">319 990 ₸</p>
+					<p class="box4-name">Телевизор LG 55NU900B6LA</p>
+					<div class="box4-rating">
+						<span class="box4-score">5.0</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(2)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/287543_1.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">199 990 ₸</p>
+					<p class="box4-name">Стиральная машина Hansa WHG7120W</p>
+					<div class="box4-rating">
+						<span class="box4-score">4.8</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(20)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/291882_1.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">128 990 ₸</p>
+					<p class="box4-name">Вертикальный пылесос Dreame G10 Combo</p>
+					<div class="box4-rating">
+						<span class="box4-score">5.0</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(33)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/294099_1.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">164 990 ₸</p>
+					<p class="box4-name">Наушники Apple AirPods Pro 3</p>
+					<div class="box4-rating">
+						<span class="box4-score">4.9</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(48)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/264781_1.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">324 990 ₸</p>
+					<p class="box4-name">Холодильник Toshiba GR-RB500WE-PMJ(06)</p>
+					<div class="box4-rating">
+						<span class="box4-score">4.9</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(10)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/igrovaya_konsol_retro_genesis_modern_wireless_300_igr_conskdn93_272808_1.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">21 990 ₸</p>
+					<p class="box4-name">Игровая консоль Retro Genesis Modern Wireless</p>
+					<div class="box4-rating">
+						<span class="box4-score">5.0</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(1)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/8797214048286.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">31 990 ₸</p>
+					<p class="box4-name">Геймпад Logitech F710</p>
+					<div class="box4-rating">
+						<span class="box4-score">4.3</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(4)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/300137_1.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">14 990 ₸</p>
+					<p class="box4-name">Электрочайник Vitek VT-WK1030</p>
+					<div class="box4-rating">
+						<span class="box4-score">5.0</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(1)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/286429_1a.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">31 990 ₸</p>
+					<p class="box4-name">Электрочайник Tefal Thermo Protect KO-140AE0</p>
+					<div class="box4-rating">
+						<span class="box4-score">5.0</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(30)</span>
+					</div>
+				</div>
+			</div>
+			<div class="box4-new">
+				<div class="box4-img-wrap">
+					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/297115_1.jpg" alt="" loading="lazy" decoding="async">
+				</div>
+				<div class="box4-info">
+					<p class="box4-price">114 990 ₸</p>
+					<p class="box4-name">Игровой монитор LG UltraGear 27G610A</p>
+					<div class="box4-rating">
+						<span class="box4-score">5.0</span>
+						<span class="box4-stars" aria-hidden="true">★</span>
+						<span class="box4-count">(2)</span>
 					</div>
 				</div>
 			</div>
@@ -210,34 +498,765 @@
 		</div>
 	</section>
 
-	<!-- Сетка товаров (5 рядов по 2 карточки) -->
-	<section class="section-products">
-
+	<section class="section-products" aria-label="Каталог товаров">
 		<div class="product-row">
-			<div class="product-card"><div class="product-img-wrap"><img src="./img/shop/img%201.png" alt=""></div><div class="product-info"><p class="product-price">868 083 ₸</p><p class="product-price-bonus">843 041 ₸ <span>с учетом Бонусов</span></p><p class="product-name">Смартфон Apple iPhone 17 Pro Max 256Gb NanoSIM+eSIM оранжевый</p><div class="product-rating"><span class="stars"><svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="rating-val">4.9</span><span class="rating-count">(1356)</span></div><div class="product-installment">76 304 ₸ х12</div></div></div>
-			<div class="product-card"><div class="product-img-wrap"><img src="./img/shop/img%202.png" alt=""></div><div class="product-info"><p class="product-price">343 977 ₸</p><p class="product-price-bonus">333 977 ₸ <span>с учетом Бонусов</span></p><p class="product-name">Игровая приставка Sony PlayStation 5 Slim</p><div class="product-rating"><span class="stars"><svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="rating-val">4.9</span><span class="rating-count">(672)</span></div><div class="product-installment">57 500 ₸ х6</div></div></div>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="./img/shop/img%201.png" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">779 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/smartfon-gsm-apple-iphone-17-pro-max-12-256gb-6-9-48-cosmic-orange-293877" target="_blank" rel="noopener" aria-label="Apple iPhone 17 Pro Max 256 ГБ Cosmic Orange — Технодом">Apple iPhone 17 Pro Max 256 ГБ Cosmic Orange</a></h2>
+						<p class="product-details">OLED 6,9″ · 120 Гц · A19 Pro</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(1150)</span></p>
+					<p class="product-payment" title="Примерный платёж: 32 500 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 32 500 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий.">≈ 32 500 ₸ ×24</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://sonycenter.kz/image/cache/catalog/products/playstation/PS5-Slim/PS5-Slim-600x600.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">389 900 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://sonycenter.kz/konsol-playstation-5-slim" target="_blank" rel="noopener" aria-label="Sony PlayStation 5 Slim Disc Edition — Sony Centre">Sony PlayStation 5 Slim Disc Edition</a></h2>
+						<p class="product-details">SSD 1 ТБ · дисковод · геймпад DualSense</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">☆</span><span class="rating-count">Оценка не указана</span></p>
+					<p class="product-payment" title="Примерный платёж: 21 661 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 21 661 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 21 661 ₸ ×18</p>
+				</div>
+			</article>
 		</div>
 
 		<div class="product-row">
-			<div class="product-card"><div class="product-img-wrap"><img src="./img/shop/img%203.png" alt=""></div><div class="product-info"><p class="product-price">179 700 ₸</p><p class="product-price-bonus">174 309 ₸ <span>с учетом Бонусов</span></p><p class="product-name">Холодильник Indesit DS 4180 G серебристый </p><div class="product-rating"><span class="stars"><svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="rating-val">4.9</span><span class="rating-count">(267)</span></div><div class="product-installment">29 945 ₸ х6</div></div></div>
-			<div class="product-card"><div class="product-img-wrap"><img src="./img/shop/img%204.png" alt=""></div><div class="product-info"><p class="product-price">139 990 ₸</p><p class="product-price-bonus">135 791 ₸<span>с учетом Бонусов</span></p><p class="product-name">Смарт-часы Apple Watch SE GPS Gen.2 2024 S/M 40 мм бежевый</p><div class="product-rating"><span class="stars"><svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="rating-val">5.0</span><span class="rating-count">(161)</span></div><div class="product-installment">11 535 ₸ х12</div></div></div>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/kholodilnik_indesit_ds_4180_g_284693_02.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">157 920 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://firmag.kz/catalog/holodilniki/br/58656.html" target="_blank" rel="noopener" aria-label="Холодильник Indesit DS 4180 G — Firmag">Холодильник Indesit DS 4180 G</a></h2>
+						<p class="product-details">310 л · высота 185 см · нижняя морозильная камера</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><a class="product-rating-link" href="https://klyaksa.news/prices/refrigerators/indesit-ds-4180-g" target="_blank" rel="noopener" aria-label="Оценка 4.9, отзывов 621. Источник — Клякса"><span class="rating-val">4.9</span> <span class="rating-count">(621)</span></a></p>
+					<p class="product-payment" title="Примерный платёж: 13 160 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 13 160 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 13 160 ₸ ×12</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://gadgetstore.kz/wa-data/public/shop/products/15/09/915/images/2629/2629.0x250.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">134 900 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://gadgetstore.kz/apple-watch-se-2022-40mm-gps-midnight-aluminum-case-with-midnight-sport-band-3-2/" target="_blank" rel="noopener" aria-label="Apple Watch SE GPS 40 мм Starlight — Gadgetstore">Apple Watch SE GPS 40 мм Starlight</a></h2>
+						<p class="product-details">Алюминиевый корпус · ремешок Sport Band S/M</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><a class="product-rating-link" href="https://www.technodom.kz/p/smart-chasy-apple-watch-se-gps-40mm-starlight-aluminium-case-starlight-sport-band-sm-284755/reviews" target="_blank" rel="noopener" aria-label="Оценка 4.8, отзывов 67. Источник — Технодом"><span class="rating-val">4.8</span> <span class="rating-count">(67)</span></a></p>
+					<p class="product-payment" title="Примерный платёж: 11 242 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 11 242 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 11 242 ₸ ×12</p>
+				</div>
+			</article>
 		</div>
 
 		<div class="product-row">
-			<div class="product-card"><div class="product-img-wrap"><img src="./img/shop/img%205.png" alt=""></div><div class="product-info"><p class="product-price">94 990 ₸</p><p class="product-price-bonus">92 141 ₸ <span>с учетом Бонусов</span></p><p class="product-name">Наушники Apple AirPods Pro 2nd generation with Wireless MagSafe Charging Case белый</p><div class="product-rating"><span class="stars"><svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="rating-val">4.9</span><span class="rating-count">(2667)</span></div><div class="product-installment">9 591 ₸ х12</div></div></div>
-			<div class="product-card"><div class="product-img-wrap"><img src="./img/shop/img%206.png" alt=""></div><div class="product-info"><p class="product-price">258 432 ₸</p><p class="product-price-bonus">250 734 ₸ <span>с учетом Бонусов</span></p><p class="product-name">Наушники Apple AirPods Max Type-C фиолетовый </p><div class="product-rating"><span class="stars"><svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="rating-val">5</span><span class="rating-count">(50)</span></div><div class="product-installment">21 563 ₸ х12</div></div></div>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="./img/shop/img%205.png" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">99 400 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://gadgetstore.kz/besprovodnye-naushniki-apple-airpods-pro-2-1/" target="_blank" rel="noopener" aria-label="Apple AirPods Pro 2 (USB-C) — Gadgetstore">Apple AirPods Pro 2 (USB-C)</a></h2>
+						<p class="product-details">Активное шумоподавление · футляр MagSafe</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">☆</span><span class="rating-count">Оценка не указана</span></p>
+					<p class="product-payment" title="Примерный платёж: 11 044 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 11 044 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 11 044 ₸ ×9</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="./img/shop/img%206.png" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">260 200 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://gadgetstore.kz/besprovodnye-naushniki-apple-airpods-max-usb-c-purple/" target="_blank" rel="noopener" aria-label="Apple AirPods Max (USB-C) Purple — Gadgetstore">Apple AirPods Max (USB-C) Purple</a></h2>
+						<p class="product-details">Полноразмерные · активное шумоподавление</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">☆</span><span class="rating-count">Оценка не указана</span></p>
+					<p class="product-payment" title="Примерный платёж: 14 456 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 14 456 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 14 456 ₸ ×18</p>
+				</div>
+			</article>
 		</div>
 
 		<div class="product-row">
-			<div class="product-card"><div class="product-img-wrap"><img src="./img/shop/img%207.png" alt=""></div><div class="product-info"><p class="product-price">57 990 ₸</p><p class="product-price-bonus">56 251 ₸ <span>с учетом Бонусов</span></p><p class="product-name">Мышь Logitech G Pro X Superlight белый</p><div class="product-rating"><span class="stars"><svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="rating-val">4.9</span><span class="rating-count">(153)</span></div><div class="product-installment">5 855 ₸ х12</div></div></div>
-			<div class="product-card"><div class="product-img-wrap"><img src="./img/shop/img%208.png" alt=""></div><div class="product-info"><p class="product-price">412 343 ₸</p><p class="product-price-bonus">400 609 ₸ <span>с учетом Бонусов</span></p><p class="product-name">PIXEL i5-12400F / RTX 3060 12 Гб / 32 Гб / SSD 1000 Гб / Win 11 Pro </p><div class="product-rating"><span class="stars"><svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="rating-val">4.9</span><span class="rating-count">(107)</span></div><div class="product-installment">34 380 ₸ х12</div></div></div>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="./img/shop/img%207.png" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">43 938 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://ozon.kz/product/logitech-g-pro-x-superlight-besprovodnaya-igrovaya-mysh-rozovaya-1456207488/" target="_blank" rel="noopener" aria-label="Logitech G Pro X Superlight, розовая — Ozon">Logitech G Pro X Superlight, розовая</a></h2>
+						<p class="product-details">Беспроводная игровая мышь · до 25 600 DPI</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.8</span><span class="rating-count">(3527)</span></p>
+					<p class="product-payment" title="Примерный платёж: 7 323 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 7 323 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий.">≈ 7 323 ₸ ×6</p>
+					<p class="product-status">Последняя найденная цена</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="./img/shop/img%208.png" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">458 080 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://sxema.kz/catalog/igrovye-pk/pixel-i5-12400f-rtx-3060-32gb-ssd-1000-gb-win-11-pro" target="_blank" rel="noopener" aria-label="Игровой ПК PIXEL с GeForce RTX 3060 — SXEMA">Игровой ПК PIXEL с GeForce RTX 3060</a></h2>
+						<p class="product-details">Core i5‑12400F · 32 ГБ ОЗУ · SSD 1 ТБ</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.8</span><span class="rating-count">(184)</span></p>
+					<p class="product-payment" title="Примерный платёж: 19 087 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 19 087 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий.">≈ 19 087 ₸ ×24</p>
+					<p class="product-status">Под заказ</p>
+				</div>
+			</article>
 		</div>
 
 		<div class="product-row">
-			<div class="product-card" id="card-charger-reset"><div class="product-img-wrap"><img src="./img/shop/img%209.png" alt=""></div><div class="product-info"><p class="product-price">12 700 ₸</p><p class="product-price-bonus">12 320 ₸ <span>с учетом Бонусов</span></p><p class="product-name">Зарядное устройство Apple 20W USB-C Power Adapter</p><div class="product-rating"><span class="stars"><svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="rating-val">4.8</span><span class="rating-count">(33)</span></div><div class="product-installment">2 534 ₸ х6</div></div></div>
-			<div class="product-card" id="card-dyson-reset"><div class="product-img-wrap"><img src="./img/shop/img%2010.png" alt=""></div><div class="product-info"><p class="product-price">141 938 ₸</p><p class="product-price-bonus">1378 680 ₸ <span>с учетом Бонусов</span></p><p class="product-name">Dyson Airwrap HS05 Long</p><div class="product-rating"><span class="stars"><svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span><span class="rating-val">4.9</span><span class="rating-count">(399)</span></div><div class="product-installment">47 834₸ х3</div></div></div>
+			<article class="product-card" id="card-charger-reset">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/293367_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">13 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/adapter-pitaniya-apple-1type-c-20vt-md3j4zm-293367" target="_blank" rel="noopener" aria-label="Адаптер питания Apple 20 Вт USB-C — Технодом">Адаптер питания Apple 20 Вт USB-C</a></h2>
+						<p class="product-details">Артикул MD3J4ZM/A · кабель продаётся отдельно</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(1104)</span></p>
+					<p class="product-payment" title="Примерный платёж: 4 663 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 4 663 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий.">≈ 4 663 ₸ ×3</p>
+				</div>
+			</article>
+			<article class="product-card" id="card-dyson-reset">
+				<div class="product-img-wrap"><img src="https://object.pscloud.io/cms/cms/Photo/img_0_851_147_0_1_5qAcHM.webp" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">309 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.sulpak.kz/g/fen_shchetki_dyson_395899_01" target="_blank" rel="noopener" aria-label="Стайлер Dyson Airwrap HS05 Long — Sulpak">Стайлер Dyson Airwrap HS05 Long</a></h2>
+						<p class="product-details">Сине-медный · насадки для сушки, завивки и укладки</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">☆</span><span class="rating-count">Оценка не указана</span></p>
+					<p class="product-payment" title="Примерный платёж: 17 222 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 17 222 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 17 222 ₸ ×18</p>
+					<p class="product-status">Нет в наличии</p>
+				</div>
+			</article>
 		</div>
 
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/302075_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">89 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/smartfon-gsm-samsung-galaxy-a07s-4-128-6-7-50-black-sm-a077fzkgskz-302075" target="_blank" rel="noopener" aria-label="Samsung Galaxy A07s 128 ГБ — Технодом">Samsung Galaxy A07s 128 ГБ</a></h2>
+						<p class="product-details">Экран 6,7″ · 4 ГБ ОЗУ · 90 Гц</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(5)</span></p>
+					<p class="product-payment" title="Примерный платёж: 9 999 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 9 999 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 9 999 ₸ ×9</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/304443_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">84 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/smartfon-honor-x5e-s-41286913-midnight-black-304443" target="_blank" rel="noopener" aria-label="HONOR X5e s 128 ГБ — Технодом">HONOR X5e s 128 ГБ</a></h2>
+						<p class="product-details">Экран 6,9″ · 4 ГБ ОЗУ · 90 Гц</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(10)</span></p>
+					<p class="product-payment" title="Примерный платёж: 14 165 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 14 165 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий.">≈ 14 165 ₸ ×6</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/298766_1w.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">279 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/noutbuk-15-6-asus-vivobook-go-15-ryzen-3-30-8-256-w-e1504fa-bq5785w-298766" target="_blank" rel="noopener" aria-label="ASUS Vivobook 16 X1652DA — Технодом">ASUS Vivobook 16 X1652DA</a></h2>
+						<p class="product-details">16″ · Ryzen 5 · 8 ГБ ОЗУ · SSD 256 ГБ</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">☆</span><span class="rating-count">Оценка не указана</span></p>
+					<p class="product-payment" title="Примерный платёж: 23 333 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 23 333 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 23 333 ₸ ×12</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/300939_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">385 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/noutbuk-14-lenovo-ideapad-slim-3-14iwc11-ci5-320-8-512-w83rq00bwkb-300939" target="_blank" rel="noopener" aria-label="Lenovo IdeaPad Slim 3 14IWC11 — Технодом">Lenovo IdeaPad Slim 3 14IWC11</a></h2>
+						<p class="product-details">14″ · Intel Core 5 · 8 ГБ ОЗУ · SSD 512 ГБ</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">☆</span><span class="rating-count">Оценка не указана</span></p>
+					<p class="product-payment" title="Примерный платёж: 21 444 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 21 444 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 21 444 ₸ ×18</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/306304_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">449 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/noutbuk-apple-macbook-neo-13-a18-pro-6c-5g-8gb-512-silver-ru-z1tp0001y-306304" target="_blank" rel="noopener" aria-label="Apple MacBook Neo 13″ Silver — Технодом">Apple MacBook Neo 13″ Silver</a></h2>
+						<p class="product-details">A18 Pro · 8 ГБ ОЗУ · SSD 512 ГБ</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">☆</span><span class="rating-count">Оценка не указана</span></p>
+					<p class="product-payment" title="Примерный платёж: 18 750 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 18 750 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий.">≈ 18 750 ₸ ×24</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/293241_1a.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">279 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/televizor-samsung-55-ue55u8000fuxkz-uhd-293241" target="_blank" rel="noopener" aria-label="Телевизор Samsung UE55U8000FUXKZ — Технодом">Телевизор Samsung UE55U8000FUXKZ</a></h2>
+						<p class="product-details">55″ · 4K UHD · Smart TV · HDR</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(62)</span></p>
+					<p class="product-payment" title="Примерный платёж: 15 555 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 15 555 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 15 555 ₸ ×18</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/300106_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">59 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/televizor-neo-32-h322aotz-va-hd-smart-black-300106" target="_blank" rel="noopener" aria-label="Телевизор Neo H322AOTZ — Технодом">Телевизор Neo H322AOTZ</a></h2>
+						<p class="product-details">32″ · HD Ready · Smart TV</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">☆</span><span class="rating-count">Оценка не указана</span></p>
+					<p class="product-payment" title="Примерный платёж: 9 998 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 9 998 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий.">≈ 9 998 ₸ ×6</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/stiralnaya_mashina_lg_f2y1ns3w_288611_01.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">174 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/stiralnaya-mashina-lg-f2y1ns3w-288611" target="_blank" rel="noopener" aria-label="Стиральная машина LG F2Y1NS3W — Технодом">Стиральная машина LG F2Y1NS3W</a></h2>
+						<p class="product-details">6 кг · 1200 об/мин · обработка паром</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.8</span><span class="rating-count">(86)</span></p>
+					<p class="product-payment" title="Примерный платёж: 14 583 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 14 583 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 14 583 ₸ ×12</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/292523_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">174 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/stiralnaya-mashina-samsung-ww60ak4s00celt-292523" target="_blank" rel="noopener" aria-label="Стиральная машина Samsung WW60AK4S00CELT — Технодом">Стиральная машина Samsung WW60AK4S00CELT</a></h2>
+						<p class="product-details">6 кг · 1000 об/мин · обработка паром</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.8</span><span class="rating-count">(163)</span></p>
+					<p class="product-payment" title="Примерный платёж: 19 443 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 19 443 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 19 443 ₸ ×9</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/vertikalnyj_pylesos_deerma_dx700s_chernyj_269217_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">18 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/vertikalnyj-pylesos-deerma-dx700s-chernyj-269217" target="_blank" rel="noopener" aria-label="Вертикальный пылесос Deerma DX700S — Технодом">Вертикальный пылесос Deerma DX700S</a></h2>
+						<p class="product-details">Сухая уборка · контейнер 0,8 л</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.9</span><span class="rating-count">(168)</span></p>
+					<p class="product-payment" title="Примерный платёж: 6 330 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 6 330 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий.">≈ 6 330 ₸ ×3</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/278198_1z.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">59 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/pylesos-tefal-tw-4b25-278198" target="_blank" rel="noopener" aria-label="Пылесос Tefal Compact Power XXL TW-4B25EA — Технодом">Пылесос Tefal Compact Power XXL TW-4B25EA</a></h2>
+						<p class="product-details">Контейнер 2,5 л · мощность 900 Вт</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.8</span><span class="rating-count">(22)</span></p>
+					<p class="product-payment" title="Примерный платёж: 6 666 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 6 666 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 6 666 ₸ ×9</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/288036_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">13 490 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/naushniki-apple-earpods-usb-c-288036" target="_blank" rel="noopener" aria-label="Проводные наушники Apple EarPods — Технодом">Проводные наушники Apple EarPods</a></h2>
+						<p class="product-details">Подключение по USB-C</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.8</span><span class="rating-count">(115)</span></p>
+					<p class="product-payment" title="Примерный платёж: 4 497 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 4 497 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий.">≈ 4 497 ₸ ×3</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/284053_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">6 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/naushniki-xiaomi-redmi-buds-6-play-black-284053" target="_blank" rel="noopener" aria-label="Наушники Redmi Buds 6 Play — Технодом">Наушники Redmi Buds 6 Play</a></h2>
+						<p class="product-details">Беспроводные TWS · зарядный футляр</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.9</span><span class="rating-count">(357)</span></p>
+					<p class="product-payment" title="Примерный платёж: 2 330 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 2 330 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий.">≈ 2 330 ₸ ×3</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/naushniki_marshall_major_5_black_287796_01.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">59 890 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/naushniki-marshall-major-5-black-287796" target="_blank" rel="noopener" aria-label="Наушники Marshall Major V Black — Технодом">Наушники Marshall Major V Black</a></h2>
+						<p class="product-details">Накладные · Bluetooth и проводное подключение</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.8</span><span class="rating-count">(47)</span></p>
+					<p class="product-payment" title="Примерный платёж: 9 982 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 9 982 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий.">≈ 9 982 ₸ ×6</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/297926__1___.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">189 890 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/planshet-106-samsung-tab-s10-lite-128gb6gb-wifi-lte-gray-sm-x406bzaaskz-297926" target="_blank" rel="noopener" aria-label="Samsung Galaxy Tab S10 Lite 128 ГБ — Технодом">Samsung Galaxy Tab S10 Lite 128 ГБ</a></h2>
+						<p class="product-details">Экран 10,9″ · 6 ГБ ОЗУ · Wi‑Fi и LTE</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(4)</span></p>
+					<p class="product-payment" title="Примерный платёж: 15 824 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 15 824 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 15 824 ₸ ×12</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/296304_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">269 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/planshet-11-inch-ipad-wi-fi-128gb-silver-md3y4ty-296304" target="_blank" rel="noopener" aria-label="Apple iPad 11″ Wi‑Fi 128 ГБ — Технодом">Apple iPad 11″ Wi‑Fi 128 ГБ</a></h2>
+						<p class="product-details">Экран IPS · корпус Silver</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.0</span><span class="rating-count">(5)</span></p>
+					<p class="product-payment" title="Примерный платёж: 14 999 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 14 999 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 14 999 ₸ ×18</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/298503_13.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">314 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/kholodilnik-lg-gc-b459eelm-298503" target="_blank" rel="noopener" aria-label="Холодильник LG GC-B459EELM — Технодом">Холодильник LG GC-B459EELM</a></h2>
+						<p class="product-details">333 л · No Frost · инверторный компрессор</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(1)</span></p>
+					<p class="product-payment" title="Примерный платёж: 17 499 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 17 499 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 17 499 ₸ ×18</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/297948_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">194 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/kholodilnik-midea-mdrb457fgf01id-297948" target="_blank" rel="noopener" aria-label="Холодильник Midea MDRB457FGF01ID — Технодом">Холодильник Midea MDRB457FGF01ID</a></h2>
+						<p class="product-details">338 л · No Frost · инверторный компрессор</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(4)</span></p>
+					<p class="product-payment" title="Примерный платёж: 16 249 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 16 249 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 16 249 ₸ ×12</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/302623_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">909 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/smartfon-gsm-apple-iphone-18-pro-max-12-256gb-6-9-48-burgundy-302623" target="_blank" rel="noopener" aria-label="Apple iPhone 18 Pro Max 256 ГБ Burgundy — Технодом">Apple iPhone 18 Pro Max 256 ГБ Burgundy</a></h2>
+						<p class="product-details">OLED 6,9″ · 120 Гц</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(44)</span></p>
+					<p class="product-payment" title="Примерный платёж: 37 916 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 37 916 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий.">≈ 37 916 ₸ ×24</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/300639_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">109 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/smartfon-gsm-huawei-nova-y74-8-128gb-6-67-50-cherniy-300639" target="_blank" rel="noopener" aria-label="Huawei Nova Y74 128 ГБ — Технодом">Huawei Nova Y74 128 ГБ</a></h2>
+						<p class="product-details">6,67″ · 8 ГБ ОЗУ</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.9</span><span class="rating-count">(8)</span></p>
+					<p class="product-payment" title="Примерный платёж: 12 221 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 12 221 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 12 221 ₸ ×9</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/297936_1___.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">229 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/smartfon-gsm-samsung-galaxy-a37-8256gb6750-lavandovyj-sm-a376elvgskz-297936" target="_blank" rel="noopener" aria-label="Samsung Galaxy A37 256 ГБ — Технодом">Samsung Galaxy A37 256 ГБ</a></h2>
+						<p class="product-details">Super AMOLED 6,7″ · 120 Гц</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(11)</span></p>
+					<p class="product-payment" title="Примерный платёж: 19 166 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 19 166 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 19 166 ₸ ×12</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/301027_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">549 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/igrovoi-noutbuk-15-6-asus-tuf-gaming-ryzen-7-155-16-512-rtx3050-4-w-fa506ncg-hn411w-301027" target="_blank" rel="noopener" aria-label="Игровой ноутбук ASUS TUF Gaming 15 — Технодом">Игровой ноутбук ASUS TUF Gaming 15</a></h2>
+						<p class="product-details">15,6″ · Ryzen 7 · RTX 3050 · SSD 512 ГБ</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(1)</span></p>
+					<p class="product-payment" title="Примерный платёж: 22 916 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 22 916 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий.">≈ 22 916 ₸ ×24</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/298760_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">379 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/noutbuk-15-6-asus-vivobook-15-ci5-320-16-512-w-x1504ma-bq942w-298760" target="_blank" rel="noopener" aria-label="Ноутбук ASUS Vivobook 15 X1504MA — Технодом">Ноутбук ASUS Vivobook 15 X1504MA</a></h2>
+						<p class="product-details">15,6″ · 16 ГБ ОЗУ · SSD 512 ГБ</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(2)</span></p>
+					<p class="product-payment" title="Примерный платёж: 21 111 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 21 111 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 21 111 ₸ ×18</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/298707_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">319 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/televizor-lg-55-55nu900b6la-led-uhd-smart-black-298707" target="_blank" rel="noopener" aria-label="Телевизор LG 55NU900B6LA — Технодом">Телевизор LG 55NU900B6LA</a></h2>
+						<p class="product-details">55″ · NanoCell 4K · Smart TV</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(2)</span></p>
+					<p class="product-payment" title="Примерный платёж: 26 666 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 26 666 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 26 666 ₸ ×12</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/293234_1a.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">179 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/televizor-samsung-43-ue43f6000fuxkz-fhd-293234" target="_blank" rel="noopener" aria-label="Телевизор Samsung UE43F6000FUXKZ — Технодом">Телевизор Samsung UE43F6000FUXKZ</a></h2>
+						<p class="product-details">43″ · Full HD · Smart TV</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.8</span><span class="rating-count">(14)</span></p>
+					<p class="product-payment" title="Примерный платёж: 14 999 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 14 999 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 14 999 ₸ ×12</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/296459_1ddd.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">462 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/televizor-tcl-65-65c6k-qd-mini-led-tv-uhd-tcl-296459" target="_blank" rel="noopener" aria-label="Телевизор TCL 65C6K — Технодом">Телевизор TCL 65C6K</a></h2>
+						<p class="product-details">65″ · 4K · QD-Mini LED</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(11)</span></p>
+					<p class="product-payment" title="Примерный платёж: 19 291 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 19 291 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий.">≈ 19 291 ₸ ×24</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/287543_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">199 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/stiralnaya-mashina-hansa-whg7120w-287543" target="_blank" rel="noopener" aria-label="Стиральная машина Hansa WHG7120W — Технодом">Стиральная машина Hansa WHG7120W</a></h2>
+						<p class="product-details">7 кг · 1200 об/мин</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.8</span><span class="rating-count">(20)</span></p>
+					<p class="product-payment" title="Примерный платёж: 16 666 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 16 666 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 16 666 ₸ ×12</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/301691_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">319 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/stiralnaya-mashina-s-sushkoj-toshiba-twd-t21bu90uwuzmg-301691" target="_blank" rel="noopener" aria-label="Стиральная машина Toshiba TWD-T21BU90UWUZ — Технодом">Стиральная машина Toshiba TWD-T21BU90UWUZ</a></h2>
+						<p class="product-details">8 кг · сушка · 1400 об/мин</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">☆</span><span class="rating-count">Оценка не указана</span></p>
+					<p class="product-payment" title="Примерный платёж: 17 777 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 17 777 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 17 777 ₸ ×18</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/22510_2.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">41 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/pylesos-samsung-vc-c4520s3r-22510" target="_blank" rel="noopener" aria-label="Пылесос Samsung VC-C4520S3R — Технодом">Пылесос Samsung VC-C4520S3R</a></h2>
+						<p class="product-details">Сухая уборка · контейнер 1,3 л</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.8</span><span class="rating-count">(664)</span></p>
+					<p class="product-payment" title="Примерный платёж: 6 998 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 6 998 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий.">≈ 6 998 ₸ ×6</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/291882_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">128 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/vertikalniy-pylesos-dreame-g10-sombo-291882" target="_blank" rel="noopener" aria-label="Вертикальный пылесос Dreame G10 Combo — Технодом">Вертикальный пылесос Dreame G10 Combo</a></h2>
+						<p class="product-details">Сухая и влажная уборка · контейнер 0,7 л</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(33)</span></p>
+					<p class="product-payment" title="Примерный платёж: 14 332 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 14 332 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 14 332 ₸ ×9</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/291753_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">239 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/vertikalnyj-pylesos-roborock-f25-ace-combo-chernyj-291753" target="_blank" rel="noopener" aria-label="Моющий пылесос Roborock F25 ACE Combo — Технодом">Моющий пылесос Roborock F25 ACE Combo</a></h2>
+						<p class="product-details">Вертикальный · сухая и влажная уборка</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.7</span><span class="rating-count">(25)</span></p>
+					<p class="product-payment" title="Примерный платёж: 19 999 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 19 999 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 19 999 ₸ ×12</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/294099_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">164 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/naushniki-vstavnye-apple-bluetooth-airpods-pro-3rd-generation-magsafe-case-usbc-mfhp4ze-294099" target="_blank" rel="noopener" aria-label="Наушники Apple AirPods Pro 3 — Технодом">Наушники Apple AirPods Pro 3</a></h2>
+						<p class="product-details">Беспроводные · футляр MagSafe с USB-C</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.9</span><span class="rating-count">(48)</span></p>
+					<p class="product-payment" title="Примерный платёж: 13 749 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 13 749 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 13 749 ₸ ×12</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/292503_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">25 890 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/naushniki-vstavnye-samsung-galaxy-buds-core-black-sm-r410nzkacis-292503" target="_blank" rel="noopener" aria-label="Наушники Samsung Galaxy Buds Core — Технодом">Наушники Samsung Galaxy Buds Core</a></h2>
+						<p class="product-details">Беспроводные · внутриканальные</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.9</span><span class="rating-count">(129)</span></p>
+					<p class="product-payment" title="Примерный платёж: 4 315 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 4 315 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий.">≈ 4 315 ₸ ×6</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/296503_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">79 890 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/naushniki-vstavnye-huawei-freeclip-2-rose-gold-55038864-296503" target="_blank" rel="noopener" aria-label="Наушники Huawei FreeClip 2 Rose Gold — Технодом">Наушники Huawei FreeClip 2 Rose Gold</a></h2>
+						<p class="product-details">Беспроводные · открытая конструкция</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.8</span><span class="rating-count">(24)</span></p>
+					<p class="product-payment" title="Примерный платёж: 8 877 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 8 877 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 8 877 ₸ ×9</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/298989_2.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">129 890 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/planshet-huawei-matepad-se-11-without-pencil-8gb128gb-nebula-gray-agassi6-w19d-53014ntj-298989" target="_blank" rel="noopener" aria-label="Планшет Huawei MatePad SE 11″ — Технодом">Планшет Huawei MatePad SE 11″</a></h2>
+						<p class="product-details">IPS · 8 ГБ ОЗУ · 128 ГБ</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">☆</span><span class="rating-count">Оценка не указана</span></p>
+					<p class="product-payment" title="Примерный платёж: 14 432 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 14 432 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 14 432 ₸ ×9</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/297961_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">562 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/planshet-11-apple-ipad-air-m4-256gb-wi-fi-space-gray-mh354qa-297961" target="_blank" rel="noopener" aria-label="Планшет Apple iPad Air 11″ M4 — Технодом">Планшет Apple iPad Air 11″ M4</a></h2>
+						<p class="product-details">256 ГБ · Wi‑Fi · Space Gray</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">☆</span><span class="rating-count">Оценка не указана</span></p>
+					<p class="product-payment" title="Примерный платёж: 23 458 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 23 458 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий.">≈ 23 458 ₸ ×24</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/235696_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">264 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/holodilnik-samsung-rb-30a30n0sa-235696" target="_blank" rel="noopener" aria-label="Холодильник Samsung RB-30A30N0SA — Технодом">Холодильник Samsung RB-30A30N0SA</a></h2>
+						<p class="product-details">311 л · No Frost · инверторный компрессор</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.8</span><span class="rating-count">(80)</span></p>
+					<p class="product-payment" title="Примерный платёж: 14 722 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 14 722 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 14 722 ₸ ×18</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/264781_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">324 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/holodilnik-toshiba-gr-rb500we-pmj06-264781" target="_blank" rel="noopener" aria-label="Холодильник Toshiba GR-RB500WE-PMJ(06) — Технодом">Холодильник Toshiba GR-RB500WE-PMJ(06)</a></h2>
+						<p class="product-details">388 л · No Frost · инверторный компрессор</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.9</span><span class="rating-count">(10)</span></p>
+					<p class="product-payment" title="Примерный платёж: 18 055 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 18 055 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 18 055 ₸ ×18</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/300182_1a.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">369 490 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/igrovaya-konsol-nintendo-switch-2-standard-version-300182" target="_blank" rel="noopener" aria-label="Игровая консоль Nintendo Switch 2 — Технодом">Игровая консоль Nintendo Switch 2</a></h2>
+						<p class="product-details">256 ГБ · поддержка карты microSD Express</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">☆</span><span class="rating-count">Оценка не указана</span></p>
+					<p class="product-payment" title="Примерный платёж: 20 527 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 20 527 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 20 527 ₸ ×18</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/igrovaya_konsol_retro_genesis_modern_wireless_300_igr_conskdn93_272808_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">21 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/igrovaya-konsol-retro-genesis-modern-wireless-300-igr-conskdn93-272808" target="_blank" rel="noopener" aria-label="Игровая консоль Retro Genesis Modern Wireless — Технодом">Игровая консоль Retro Genesis Modern Wireless</a></h2>
+						<p class="product-details">В комплекте 300 игр</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(1)</span></p>
+					<p class="product-payment" title="Примерный платёж: 7 330 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 7 330 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий.">≈ 7 330 ₸ ×3</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/302997_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">42 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/dzhoystik-besprovodnoy-ps5-sony-dualsense-cfi-zct1w-white-302997" target="_blank" rel="noopener" aria-label="Геймпад Sony DualSense White — Технодом">Геймпад Sony DualSense White</a></h2>
+						<p class="product-details">Беспроводной контроллер для PS5</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">☆</span><span class="rating-count">Оценка не указана</span></p>
+					<p class="product-payment" title="Примерный платёж: 7 165 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 7 165 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий.">≈ 7 165 ₸ ×6</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/8797214048286.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">31 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/dzojstik-besprovodnoj-logitech-f-4343" target="_blank" rel="noopener" aria-label="Геймпад Logitech F710 — Технодом">Геймпад Logitech F710</a></h2>
+						<p class="product-details">Для ПК · беспроводное подключение · виброотдача</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">4.3</span><span class="rating-count">(4)</span></p>
+					<p class="product-payment" title="Примерный платёж: 10 663 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 10 663 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий.">≈ 10 663 ₸ ×3</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/300137_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">14 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/elektricheskij-chajnik-vitek-vt-wk1030-17-l-steklyannyj-300137" target="_blank" rel="noopener" aria-label="Электрочайник Vitek VT-WK1030 — Технодом">Электрочайник Vitek VT-WK1030</a></h2>
+						<p class="product-details">Стеклянный корпус · 1,7 л</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(1)</span></p>
+					<p class="product-payment" title="Примерный платёж: 4 997 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 4 997 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий.">≈ 4 997 ₸ ×3</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/286429_1a.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">31 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/chaynik-tefal-thermo-protect-ko-140ae0-286429" target="_blank" rel="noopener" aria-label="Электрочайник Tefal Thermo Protect KO-140AE0 — Технодом">Электрочайник Tefal Thermo Protect KO-140AE0</a></h2>
+						<p class="product-details">1,5 л · 1500 Вт</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(30)</span></p>
+					<p class="product-payment" title="Примерный платёж: 5 332 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 5 332 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий.">≈ 5 332 ₸ ×6</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="product-row">
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/297115_1.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">114 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/monitor-igrovoj-27-lg-ultragear-27g610a-2560x1440-169-ips-200gc-2hdmidp-black-297115" target="_blank" rel="noopener" aria-label="Игровой монитор LG UltraGear 27G610A — Технодом">Игровой монитор LG UltraGear 27G610A</a></h2>
+						<p class="product-details">27″ · IPS · 2560 × 1440 · 200 Гц</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">★</span><span class="rating-val">5.0</span><span class="rating-count">(2)</span></p>
+					<p class="product-payment" title="Примерный платёж: 12 777 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 12 777 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 12 777 ₸ ×9</p>
+				</div>
+			</article>
+			<article class="product-card">
+				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/297176_1__1_.jpg" alt="" loading="lazy" decoding="async"></div>
+				<div class="product-info">
+					<p class="product-price">39 990 ₸</p>
+					<div class="product-summary">
+						<h2 class="product-name"><a class="product-source" href="https://www.technodom.kz/p/monitor-23-8-neo-so24fiw16nb-1920x1080-16-9-ips-165gts-hdmi-vga-black-297176" target="_blank" rel="noopener" aria-label="Игровой монитор NEO SO24FIW16NB — Технодом">Игровой монитор NEO SO24FIW16NB</a></h2>
+						<p class="product-details">23,8″ · IPS · Full HD · 165 Гц</p>
+					</div>
+					<p class="product-rating"><span class="star-icon" aria-hidden="true">☆</span><span class="rating-count">Оценка не указана</span></p>
+					<p class="product-payment" title="Примерный платёж: 6 665 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 6 665 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий.">≈ 6 665 ₸ ×6</p>
+				</div>
+			</article>
+		</div>
 	</section>
 
 	<footer class="footer">
@@ -682,7 +1701,8 @@
 		<div class="bank-content">
 
 			<!-- Kaspi Gold карточка -->
-			<div class="bank-card">
+			<div class="bank-card bank-card-gold">
+				<button type="button" id="open-gold-details" class="bank-gold-open" aria-label="Открыть карту Kaspi Gold" aria-haspopup="dialog" aria-controls="gold-details"></button>
 				<div class="bank-card-left">
 					<div class="bank-card-icon bank-icon-gold">
 						<img src="./img/kaspi_gold_card.png" alt="Kaspi Gold" class="bank-gold-img">
@@ -738,8 +1758,153 @@
 		</div>
 	</div>
 
-	<script src="./script.js?v=28"></script>
-	<script src="./script2.js?v=27"></script>
+  <dialog id="gold-details" class="gold-details" aria-labelledby="gold-title">
+    <div class="gold-shell" tabindex="-1" autofocus>
+      <div class="gold-preview" aria-hidden="true"></div>
+      <header class="gold-toolbar">
+        <button type="button" class="gold-back" id="gold-back" aria-label="Назад в Мой Банк"><span aria-hidden="true">‹</span></button>
+        <span class="gold-mini" aria-hidden="true">Kaspi Gold *5403<small></small></span>
+      </header>
+
+      <div class="gold-summary">
+        <h1 id="gold-title">Kaspi Gold *5403</h1>
+        <p>Доступно</p>
+        <strong id="gold-balance"></strong>
+      </div>
+
+      <div class="gold-tabs" role="tablist" aria-label="Разделы карты">
+        <button type="button" role="tab" id="gold-tab-actions" aria-controls="gold-actions" aria-selected="true">Действия</button>
+        <button type="button" role="tab" id="gold-tab-info" aria-controls="gold-info" aria-selected="false" tabindex="-1">Инфо</button>
+        <button type="button" role="tab" id="gold-tab-statement" aria-controls="gold-statement" aria-selected="false" tabindex="-1">Выписка</button>
+      </div>
+
+      <section class="gold-panel" id="gold-actions" role="tabpanel" aria-labelledby="gold-tab-actions" tabindex="0">
+        <div class="gold-option-list">
+          <details class="gold-option">
+            <summary><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 11h20M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2Z"/></svg></span><span class="gold-info-label">Получить пластиковую карту</span></summary>
+            <p>Выпуск карты доступен в банковском приложении.</p>
+          </details>
+          <button type="button" class="gold-qr" id="gold-qr"><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h3v3h3v3M15 21h1M21 14v1M12 10v3"/></svg></span>Kaspi QR</button>
+          <details class="gold-option">
+            <summary><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11V9q0-3 3-3h14l-3-3M20 6l-3 3M21 13v2q0 3-3 3H4l3 3M4 18l3-3"/></svg></span><span class="gold-info-label">Перевести</span></summary>
+            <p>Денежные переводы доступны в банковском приложении.</p>
+          </details>
+          <details class="gold-option">
+            <summary><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 5h9q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-6M3 5h5M5.5 2.5v5M3 10h18M6 15h6"/></svg></span><span class="gold-info-label">Пополнить Kaspi Gold</span></summary>
+            <p>Для пополнения воспользуйтесь банковским приложением.</p>
+          </details>
+          <details class="gold-option">
+            <summary><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20M4 7h16M4 17h16"/></svg></span><span class="gold-info-label">Оплата в интернете</span></summary>
+            <p>Настройки интернет-платежей доступны в банковском приложении.</p>
+          </details>
+          <details class="gold-option">
+            <summary><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 40 24" style="width:78%;fill:currentColor;stroke:none"><path d="M8 7Q4 5 2 9T4 19Q5 21 7 20L9 19.7Q12 21 13 19L15 16Q10 13 14 8Q12 5 8 7M8 6Q8 2 12 2Q12 6 8 6"/><text x="16" y="18" font-size="14" font-family="Arial">Pay</text></svg></span><span class="gold-info-label">Добавить в Apple Pay <em>NEW</em></span></summary>
+            <p>Добавить карту можно через поддерживаемое банковское приложение.</p>
+          </details>
+          <details class="gold-option">
+            <summary><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v5M16 3v5M8 12h2m4 0h2M8 16h2m4 0h2"/></svg></span><span class="gold-info-label">Платные сервисы и подписки</span></summary>
+            <p>Управлять списаниями можно через настройки карты в банковском приложении.</p>
+          </details>
+          <details class="gold-option">
+            <summary><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 6h20v12H2zM2 10q4 0 4-4M18 6q0 4 4 4M2 14q4 0 4 4M18 18q0-4 4-4M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span><span class="gold-info-label">Заказать сумму на снятие<small>более 4 000 000 ₸</small></span></summary>
+            <p>Заказ наличных доступен в банковском приложении.</p>
+          </details>
+          <details class="gold-option">
+            <summary><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 5H5q-3 0-3 3v8q0 3 3 3h14q3 0 3-3v-5M2 10h9M15 5h7m-3-3 3 3-3 3M6 15h5"/></svg></span><span class="gold-info-label">Перевыпустить Kaspi Gold онлайн</span></summary>
+            <p>Перевыпуск выполняется через банковское приложение.</p>
+          </details>
+          <details class="gold-option">
+            <summary><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg></span><span class="gold-info-label">Заблокировать карту</span></summary>
+            <p>Блокировка выполняется через банковское приложение.</p>
+          </details>
+          <details class="gold-option">
+            <summary><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9H2V4h20v5h-4M5 7h14M7 7v14h10V7M12 11v6M10 13l2-2 2 2"/></svg></span><span class="gold-info-label">Снять деньги без карты</span></summary>
+            <p>Для снятия наличных используйте банковское приложение.</p>
+          </details>
+          <details class="gold-option">
+            <summary><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9l6 6m0-6-6 6"/></svg></span><span class="gold-info-label">Закрыть Kaspi Gold</span></summary>
+            <p>Закрытие счёта доступно в банковском приложении.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="gold-panel gold-info-panel" id="gold-info" role="tabpanel" aria-labelledby="gold-tab-info" tabindex="0" hidden>
+        <div class="gold-option-list">
+          <details class="gold-option">
+            <summary>
+              <span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 18H4q-2 0-2-2V6q0-2 2-2h13q2 0 2 2v3M2 8h16M13 11h7q2 0 2 2v5M17 21l-4-5q0-2 2-1l2 2v-4"/></svg></span>
+              <span>Аналитика покупок</span>
+            </summary>
+            <p>Пример списка операций доступен во вкладке «Выписка».</p>
+          </details>
+          <details class="gold-option">
+            <summary>
+              <span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18q2 0 2 2v11q0 2-2 2H3q-2 0-2-2V7q0-2 2-2M8 8h8M8 11h8M12 11v6"/></svg></span>
+              <span>Лимит на снятие наличных</span>
+            </summary>
+            <p>Актуальный лимит можно посмотреть в банковском приложении.</p>
+          </details>
+          <details class="gold-option">
+            <summary>
+              <span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12q2 0 2 2v14q0 2-2 2H6q-2 0-2-2V5q0-2 2-2M8 8h1m3 0h4M8 12v4m4-4h4m-4 4h4"/></svg></span>
+              <span>Реквизиты карты и счета</span>
+            </summary>
+            <p>В демо отображаются последние четыре цифры карты: 5403.</p>
+          </details>
+          <details class="gold-option">
+            <summary>
+              <span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM14 2v6h6M8 12h8m-8 4h5"/></svg></span>
+              <span class="gold-info-label">Справки <small>О наличии счета, о доступном остатке</small></span>
+            </summary>
+            <p>Справки о счёте и остатке выдаёт банк.</p>
+          </details>
+          <details class="gold-option">
+            <summary>
+              <span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7h8m-8 4h4m-4 4 3 3 5-5"/></svg></span>
+              <span>Условия Kaspi Gold</span>
+            </summary>
+            <p>Действующие тарифы и условия публикует банк.</p>
+          </details>
+          <details class="gold-option">
+            <summary>
+              <span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22Q3 14 3 10a9 9 0 1 1 18 0q0 4-9 12M16 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg></span>
+              <span>Терминалы и банкоматы</span>
+            </summary>
+            <p>Адреса и часы работы можно проверить в банковском приложении.</p>
+          </details>
+          <details class="gold-option">
+            <summary>
+              <span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1Z"/></svg></span>
+              <span>Полезные советы</span>
+            </summary>
+            <p>Держите PIN и коды из сообщений в секрете.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="gold-panel" id="gold-statement" role="tabpanel" aria-labelledby="gold-tab-statement" tabindex="0" hidden>
+        <label class="gold-find"><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg></span><input type="search" id="gold-operation-search" placeholder="Поиск по операциям" aria-label="Поиск по операциям" autocomplete="off"></label>
+        <div class="gold-period"><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v5M16 3v5M8 12h2m4 0h2M8 16h2m4 0h2"/></svg></span><span id="gold-statement-period"></span><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 9H4v13h16V9h-4M12 15V2m-4 4 4-4 4 4"/></svg></span></div>
+        <details class="gold-option">
+          <summary><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12q2 0 2 2v14q0 2-2 2H6q-2 0-2-2V5q0-2 2-2M8 8h1m3 0h4M8 12v4m4-4h4m-4 4h4"/></svg></span>Операции<span class="gold-totals"><span id="gold-credit"></span><small id="gold-debit"></small></span></summary>
+          <div class="gold-statement-balances">
+            <p>Остаток на начало <strong id="gold-opening"></strong></p>
+            <p>Остаток на конец <strong id="gold-closing"></strong></p>
+          </div>
+        </details>
+        <div id="gold-history"></div>
+        <template id="gold-operation-row">
+          <li><span class="gold-entry-icon"></span><span><span class="gold-entry-name"></span><small></small></span><b></b></li>
+        </template>
+        <template id="gold-transfer-icon"><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21q0-8 9-8t9 8Z"/></svg></span></template>
+        <template id="gold-payment-icon"><span class="gold-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 11h20M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2Z"/></svg></span></template>
+        <p class="gold-search-empty" id="gold-search-empty" role="status" hidden>Операции не найдены.</p>
+      </section>
+    </div>
+  </dialog>
+
+	<script src="./script.js?v=63"></script>
+	<script src="./script2.js?v=33"></script>
 
 	<script>
 	  // Регистрация Service Worker для работы как PWA на iPhone
@@ -752,6 +1917,79 @@
 	</script>
 
 <!-- ======== СТРАНИЦА: СООБЩЕНИЯ ======== -->
+<div id="page-transfers" class="page-screen" aria-label="Переводы">
+  <div class="tr-wrap">
+    <div class="tr-top">
+      <div class="tr-heading">
+        <button type="button" id="tr-back" aria-label="Назад">‹</button>
+        <h1>Переводы</h1>
+      </div>
+      <div class="tr-tabs">
+        <button aria-pressed="true" aria-controls="tr-main">Мои Переводы</button>
+        <button aria-pressed="false" aria-controls="tr-feed">История</button>
+      </div>
+    </div>
+    <div id="tr-main">
+      <div class="tr-menu">
+        <details>
+          <summary><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11V9a3 3 0 0 1 3-3h15l-4-4m4 4-4 4M21 13v2a3 3 0 0 1-3 3H3l4 4m-4-4 4-4"/></svg></i><span>Между своими счетами</span></summary>
+          <p>В деморежиме доступен только просмотр истории.</p>
+        </details>
+        <details>
+          <summary><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M10 20H3v-2a6 6 0 0 1 8-5.7M22 17a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0M16 17h3m-1.5-1.5v3"/></svg></i><span>Клиенту Kaspi<small>На карту Kaspi Gold</small></span></summary>
+          <p>В деморежиме доступен только просмотр истории.</p>
+        </details>
+        <details>
+          <summary><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8l10-6 10 6H2zM5 11v7m5-7v7m4-7v7m5-7v7M3 18h18M2 21h20"/></svg></i><span>Клиенту другого банка<small>По номеру телефона или карты</small></span></summary>
+          <p>В деморежиме доступен только просмотр истории.</p>
+        </details>
+        <details>
+          <summary><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 5h8q3 0 3 3v10q0 2-2 2H4q-2 0-2-2v-6M2 6h6M5 3v6M7 10h15M6 16h5"/></svg></i><span>Пополнить Kaspi Gold<small>С карты другого банка</small></span></summary>
+          <p>В деморежиме доступен только просмотр истории.</p>
+        </details>
+        <details>
+          <summary><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2c-6 4-6 16 0 20 6-4 6-16 0-20M3 8q9 3 18 0M3 16q9-3 18 0"/></svg></i><span>Международные переводы<small>По номеру карты или телефона</small></span></summary>
+          <p>В деморежиме доступен только просмотр истории.</p>
+        </details>
+      </div>
+      <h2>Частые</h2>
+      <div id="tr-frequent"></div>
+    </div>
+    <div id="tr-feed" hidden>
+      <button id="tr-search"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l6 6"/></svg>Поиск по переводам</button>
+      <div id="tr-period"><i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14q3 0 3 3v12q0 3-3 3H5q-3 0-3-3V7q0-3 3-3M7 2v5m10-5v5M6 11h12"/></svg></i><span></span></div>
+      <template id="tr-entry">
+        <div class="tr-row">
+          <i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M10 20H3v-2a6 6 0 0 1 8-5.7M22 17a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0M16 17h3m-1.5-1.5v3"/></svg></i>
+          <div>
+            <span>Kaspi Gold</span>
+            <div class="tr-person"><span aria-hidden="true"></span><span></span></div>
+            <small></small>
+          </div>
+          <b></b>
+        </div>
+      </template>
+      <div class="tr-history-note">Вымышленные операции</div>
+      <div id="tr-results"></div>
+    </div>
+  </div>
+</div>
+
+<div id="transfer-search-page" class="page-screen" aria-label="Поиск по переводам">
+  <div class="tr-wrap">
+    <div class="tr-top">
+      <div class="tr-heading">
+        <button type="button" id="tr-search-back" aria-label="Назад">‹</button>
+        <label class="tr-find">
+          <input type="search" id="tr-query" placeholder="Поиск по переводам" aria-label="Поиск по переводам" enterkeyhint="search" autocomplete="off">
+        </label>
+      </div>
+    </div>
+    <div class="tr-history-note">Вымышленные операции</div>
+    <div id="tr-matches"></div>
+  </div>
+</div>
+
 <div id="page-messages" class="page-screen">
   <div class="msg-page">
     <div class="msg-header">
@@ -767,7 +2005,6 @@
           <div class="msg-preview-row"><span class="msg-preview">Перевод: 100 000 ₸<br><span class="msg-sub">Досат Г.</span></span><span class="msg-badge">1</span></div>
         </div>
       </div>
-      <div class="msg-divider"></div>
       <div class="msg-item">
         <div class="msg-icon msg-icon-red">
           <img class="img-message" src="./img/image%20300.png" alt="">	
@@ -777,7 +2014,6 @@
           <div class="msg-preview-row"><span style="max-width: 65vw;" class="msg-preview">Учебники и пособия Мектеп и другое👉</span></div>
         </div>
       </div>
-      <div class="msg-divider"></div>
       <div class="msg-item">
         <div class="msg-icon msg-icon-yellow">
           <img class="img-message" src="./img/image%20303.png" alt="">	
@@ -787,7 +2023,6 @@
           <div class="msg-preview-row"><span class="msg-preview">Квитанция оплачена</span></div>
         </div>
       </div>
-      <div class="msg-divider"></div>
       <div class="msg-item">
         <div class="msg-icon msg-icon-red2">
           <img class="img-message" src="./img/image%20302.png" alt="">
@@ -797,7 +2032,6 @@
           <div class="msg-preview-row"><span class="msg-preview">Мы рады ответить на Ваши вопросы.</span></div>
         </div>
       </div>
-      <div class="msg-divider"></div>
     </div>
   </div>
 </div>
@@ -844,7 +2078,7 @@
       <div class="srv-icon-box2" id="srv-btn-platezhi">
         <div class="box"><img src="./img/image%203.png" alt=""><p>Платежи</p></div>
       </div>
-      <div class="srv-icon-box2" id="srv-btn-perevody">
+      <div class="srv-icon-box2" id="srv-btn-perevody" role="button" tabindex="0">
         <div class="box"><img src="./img/image%204.png" alt=""><p>Переводы</p></div>
       </div>
     </div>

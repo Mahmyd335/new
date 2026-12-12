@@ -20,6 +20,9 @@ const arrow     = document.getElementById("arrow1");
 const arrowBank = document.getElementById("arrow-bank");
 const del       = document.getElementById("del");
 const qrScreen  = document.getElementById("qr-screen");
+const goldDetail = document.getElementById("gold-details");
+const qrAnchor = document.createComment("QR");
+qrScreen.before(qrAnchor);
 const pinFeedback = document.getElementById("pin-feedback");
 const faceIdSetup = document.getElementById("face-id-setup");
 const faceIdEnable = document.getElementById("face-id-enable");
@@ -162,20 +165,340 @@ function closeBank(){
   }, 75);
 }
 
-function openQR(){
-  setTimeout(() => {
-    qrScreen.classList.add("show");
-    startCamera();
-  }, 75);
+function openQR() {
+  if (goldDetail.open) {
+    goldDetail.append(qrScreen);
+    void qrScreen.offsetWidth;
+  }
+  qrScreen.classList.add("show");
+  startCamera();
 }
 
-function closeQR(){
-  setTimeout(() => {
-    qrScreen.classList.remove("show");
-    stopCamera();
-  }, 75);
+function closeQR() {
+  qrScreen.classList.remove("show");
+  stopCamera();
+  if (qrScreen.parentElement === goldDetail) {
+    Promise.allSettled(qrScreen.getAnimations().map(animation => animation.finished)).then(() => {
+      if (!qrScreen.classList.contains("show")) qrAnchor.after(qrScreen);
+    });
+  }
 }
 
+if (goldDetail) {
+  const tabs = Array.from(goldDetail.querySelectorAll('[role="tab"]'));
+  const search = document.getElementById("gold-operation-search");
+  const history = document.getElementById("gold-history");
+  const rowTemplate = document.getElementById("gold-operation-row");
+  const formatAmount = new Intl.NumberFormat("ru-KZ", { maximumFractionDigits: 2 });
+  const contacts = ["Аяулым С.", "Данияр К.", "Айбек А.", "Аружан М.", "Мерей Д.", "Нурай И.",
+    "Асель Т.", "Ержан Б.", "Диана Р.", "Алихан Н.", "Адина А.", "Санжар О."];
+  const merchants = ["Продукты", "Кофейня", "АЗС", "Аптека", "Доставка еды", "Такси",
+    "Книжный магазин", "Кинотеатр", "Супермаркет", "Пекарня"];
+  const amountText = tiyn => formatAmount.format(tiyn / 100) + " ₸";
+  const signedAmount = tiyn => (tiyn < 0 ? "− " : "+ ") + amountText(Math.abs(tiyn));
+  const normalizeSearch = text => text.toLocaleLowerCase("ru-KZ").replace(/\s/g, "");
+  let statementDays = [];
+  const empty = document.getElementById("gold-search-empty");
+  const formatDate = new Intl.DateTimeFormat("ru-KZ", { day: "numeric", month: "long" });
+
+  const summary = goldDetail.querySelector(".gold-summary");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  goldDetail.addEventListener("scroll", () => {
+    goldDetail.classList.toggle("gold-compact", goldDetail.scrollTop >= summary.offsetHeight - 20);
+  }, { passive: true });
+
+  function closeGold() {
+    if (qrScreen.classList.contains("show")) {
+      closeQR();
+      return;
+    }
+    if (goldDetail.classList.contains("closing")) return;
+    goldDetail.classList.add("closing");
+    const finish = () => {
+      goldDetail.close();
+      goldDetail.classList.remove("closing");
+    };
+    if (reducedMotion.matches) {
+      finish();
+      return;
+    }
+    const slide = goldDetail.animate([
+      { transform: getComputedStyle(goldDetail).transform },
+      { transform: "translateX(100%)" }
+    ], { duration: 280, easing: "ease-in" });
+    // A backgrounded WebView can suspend animation completion events.
+    const timeout = setTimeout(() => slide.finish(), 360);
+    slide.finished.then(finish, finish).finally(() => clearTimeout(timeout));
+  }
+  goldDetail.addEventListener("cancel", event => {
+    event.preventDefault();
+    closeGold();
+  });
+
+  function showGoldTab(selectedTab) {
+    const previous = tabs.findIndex(tab => tab.tabIndex === 0);
+    const direction = Math.sign(tabs.indexOf(selectedTab) - previous);
+    const active = document.getElementById(selectedTab.getAttribute("aria-controls"));
+    if (direction && !reducedMotion.matches) {
+      active.animate([{ transform: "translateX(" + direction * 100 + "%)" }, { transform: "translateX(0)" }],
+        { duration: 240, easing: "ease-out" });
+    }
+    for (const tab of tabs) {
+      const selected = tab === selectedTab;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+    }
+    goldDetail.scrollTop = 0;
+    goldDetail.classList.remove("gold-compact");
+  }
+
+  function operationsForDay(index) {
+    const incoming = (25 + index * 17 % 76) * 100;
+    return [
+      [contacts[(index * 5 + 3) % contacts.length], "Перевод отправлен", -(incoming + 1750 + index * 130 % 2450)],
+      [merchants[(index * 3) % merchants.length], "Покупка", -(890 + index * 473 % 9650)],
+      [contacts[index % contacts.length], "Перевод получен", incoming],
+      [merchants[(index * 7 + 1) % merchants.length], "Покупка", -(650 + index * 137 % 4280)]
+    ];
+  }
+
+  const transfers = document.getElementById("page-transfers");
+  const transferTabs = transfers.querySelectorAll(".tr-tabs button");
+  const transferSearch = document.getElementById("tr-query");
+  const transferTemplate = document.getElementById("tr-entry");
+  const results = document.getElementById("tr-results");
+  const frequent = document.getElementById("tr-frequent");
+  let transferWeek = [];
+  let transferLauncher;
+  const searchPage = document.getElementById("transfer-search-page");
+  const matches = document.getElementById("tr-matches");
+
+  function renderTransfers(target = results) {
+    target.replaceChildren();
+    const query = target === matches ? normalizeSearch(transferSearch.value).replace("-", "−") : "";
+    if (target === matches && !query) return;
+
+    for (const { day, entries } of transferWeek) {
+      const group = document.createElement("div");
+      group.className = "tr-day";
+      const title = document.createElement("h3");
+      title.textContent = day;
+      for (const [name, category, tenge] of entries) {
+        const amount = signedAmount(tenge * 100);
+        const incoming = tenge > 0;
+        const type = incoming ? "От клиента Kaspi" : "Клиенту Kaspi";
+        const fields = [name, category, day, amount, "Kaspi Gold", type];
+        if (!normalizeSearch(fields.join(" ")).includes(query)) continue;
+        if (!group.childElementCount) group.append(title);
+
+        const row = transferTemplate.content.firstElementChild.cloneNode(true);
+        row.classList.toggle("incoming", incoming);
+        row.querySelector(".tr-person span:first-child").textContent = incoming ? "←" : "→";
+        row.querySelector(".tr-person span:last-child").textContent = name;
+        row.querySelector("small").textContent = type;
+        row.querySelector("b").textContent = incoming ? amount : amountText(-tenge * 100);
+        group.append(row);
+      }
+      if (group.childElementCount) target.append(group);
+    }
+    if (!target.childElementCount) target.textContent = "Переводы не найдены";
+  }
+
+  function prepareTransfers() {
+    const today = new Date();
+    const counts = new Map();
+    transferWeek = [];
+    for (let index = 0; index < 31; index++) {
+      const entries = operationsForDay(index).filter(([, category]) => category.startsWith("Перевод"));
+      for (const [name, , amount] of entries) {
+        if (amount < 0) counts.set(name, (counts.get(name) || 0) + 1);
+      }
+      if (index <= 7) {
+        const date = new Date(today);
+        date.setDate(today.getDate() - index);
+        transferWeek.push({ day: formatDate.format(date), entries });
+      }
+    }
+    transfers.querySelector("#tr-period span").textContent = transferWeek[7].day + " – " + transferWeek[0].day;
+    frequent.replaceChildren();
+    const recipients = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    for (const [name] of recipients) {
+      const button = document.createElement("button");
+      const image = document.createElement("img");
+      image.src = "./img/kaspi_gold_card.png";
+      image.alt = "";
+      button.append(image, name);
+      button.addEventListener("click", () => openTransferSearch(name));
+      frequent.append(button);
+    }
+  }
+
+  function selectTransferTab(index) {
+    transferSearch.value = "";
+    transferTabs.forEach((tab, position) => {
+      tab.setAttribute("aria-pressed", String(index === position));
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = index !== position;
+    });
+    if (index === 1) renderTransfers();
+    transfers.scrollTop = 0;
+  }
+
+  function openTransferSearch(value) {
+    if (transferTabs[1].getAttribute("aria-pressed") !== "true") selectTransferTab(1);
+    transferSearch.value = value;
+    matches.classList.toggle("initial-results", Boolean(value));
+    renderTransfers(matches);
+    searchPage.scrollTop = 0;
+    searchPage.classList.add("page-open");
+    if (!value) transferSearch.focus({ preventScroll: true });
+  }
+
+  function closeTransferSearch() {
+    transferSearch.blur();
+    searchPage.classList.remove("page-open");
+    document.getElementById("tr-search").focus({ preventScroll: true });
+  }
+
+  function backFromTransfers() {
+    transfers.classList.remove("page-open");
+    transferLauncher.focus({ preventScroll: true });
+  }
+
+  for (const launcher of document.querySelectorAll("#btn-transfers, #srv-btn-perevody")) {
+    launcher.addEventListener("click", () => {
+      transferLauncher = launcher;
+      prepareTransfers();
+      transfers.querySelectorAll("details").forEach(item => item.open = false);
+      selectTransferTab(0);
+      transfers.classList.add("page-open");
+      document.getElementById("tr-back").focus({ preventScroll: true });
+    });
+    launcher.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        launcher.click();
+      }
+    });
+  }
+  transferTabs.forEach((tab, index) => tab.addEventListener("click", () => selectTransferTab(index)));
+  document.getElementById("tr-search").addEventListener("click", () => openTransferSearch(""));
+  document.getElementById("tr-search-back").addEventListener("click", closeTransferSearch);
+  searchPage.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeTransferSearch();
+  });
+  transferSearch.addEventListener("input", () => {
+    matches.classList.remove("initial-results");
+    searchPage.scrollTop = 0;
+    renderTransfers(matches);
+  });
+  transferSearch.addEventListener("keydown", event => {
+    if (event.key === "Enter") transferSearch.blur();
+  });
+  document.getElementById("tr-back").addEventListener("click", backFromTransfers);
+  transfers.addEventListener("keydown", event => {
+    if (event.key === "Escape") backFromTransfers();
+  });
+
+  function buildGoldStatement(closingText) {
+    const today = new Date();
+    const start = new Date(today.getFullYear(), today.getMonth(), 0);
+    start.setDate(Math.min(today.getDate(), start.getDate()));
+    statementDays = [];
+    history.replaceChildren();
+
+    let net = 0;
+    for (const date = new Date(today); date >= start; date.setDate(date.getDate() - 1)) {
+      const index = statementDays.length;
+      const entries = operationsForDay(index);
+
+      const group = document.createElement("div");
+      const day = document.createElement("time");
+      day.className = "gold-day";
+      day.dateTime = date.toLocaleDateString("sv-SE");
+      day.textContent = formatDate.format(date);
+      const list = document.createElement("ul");
+      list.className = "gold-operations";
+      list.setAttribute("aria-label", day.textContent);
+      group.append(day, list);
+      history.append(group);
+
+      const operations = entries.map(([name, category, tenge]) => {
+        const amount = tenge * 100;
+        net += amount;
+        const row = rowTemplate.content.firstElementChild.cloneNode(true);
+        const iconId = category === "Покупка" ? "gold-payment-icon" : "gold-transfer-icon";
+        row.querySelector(".gold-entry-icon").append(document.getElementById(iconId).content.cloneNode(true));
+        row.querySelector(".gold-entry-name").textContent = name;
+        row.querySelector("small").textContent = category;
+        const value = row.querySelector("b");
+        value.textContent = signedAmount(amount);
+        value.classList.toggle("gold-incoming", amount > 0);
+        list.append(row);
+        return { row, amount, searchText: normalizeSearch(row.textContent + " " + day.textContent) };
+      });
+      statementDays.push({ group, operations });
+    }
+    document.getElementById("gold-statement-period").textContent =
+      formatDate.format(start) + " – " + formatDate.format(today);
+    const closing = Math.round(Number(closingText.replace(/[\s₸]/g, "").replace(",", ".")) * 100);
+    document.getElementById("gold-opening").textContent = Number.isFinite(closing) ? amountText(closing - net) : "—";
+    document.getElementById("gold-closing").textContent = closingText;
+  }
+
+  function filterGoldOperations() {
+    const query = normalizeSearch(search.value);
+    let credit = 0;
+    let debit = 0;
+    let hasResults = false;
+    for (const { group, operations } of statementDays) {
+      group.hidden = true;
+      for (const { row, amount, searchText } of operations) {
+        row.hidden = !searchText.includes(query);
+        if (row.hidden) continue;
+        group.hidden = false;
+        hasResults = true;
+        if (amount > 0) credit += amount;
+        else debit += amount;
+      }
+    }
+    empty.hidden = hasResults;
+    document.getElementById("gold-credit").textContent = credit ? signedAmount(credit) : amountText(0);
+    document.getElementById("gold-debit").textContent = debit ? signedAmount(debit) : amountText(0);
+  }
+
+  document.getElementById("open-gold-details").addEventListener("click", () => {
+    requestAccess(() => {
+      document.getElementById("gold-balance").textContent =
+        document.getElementById("bank-val-gold").textContent.trim();
+      search.value = "";
+      buildGoldStatement(document.getElementById("gold-balance").textContent);
+      filterGoldOperations();
+      goldDetail.querySelector(".gold-mini small").textContent = document.getElementById("gold-balance").textContent;
+      goldDetail.showModal();
+      showGoldTab(tabs[0]);
+    });
+  });
+
+  document.getElementById("gold-back").addEventListener("click", closeGold);
+  document.getElementById("gold-qr").addEventListener("click", openQR);
+  search.addEventListener("input", filterGoldOperations);
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => showGoldTab(tab));
+    tab.addEventListener("keydown", event => {
+      let next;
+      if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      showGoldTab(tabs[next]);
+      tabs[next].focus({ preventScroll: true });
+    });
+  });
+}
 
 // ---------- ОБРАБОТЧИКИ НАЖАТИЙ СЕРВИСОВ ----------
 function handleGosClick() {
@@ -188,7 +511,7 @@ function handleBankClick() {
 
 function handleMagazinClick() {
   if (typeof window.setActiveTab === 'function') {
-    window.setActiveTab('home');
+    window.setActiveTab('home', 'shop');
   } else {
     const homeTab = document.getElementById('btn-home');
     if (homeTab) homeTab.click();
@@ -328,14 +651,18 @@ window.openTextModal = function(onDone) {
   input.addEventListener("keydown", onEnter);
 };
 
-// Запрос имени только один раз при первом входе, если оно ещё не заблокировано
-setTimeout(() => {
+// Дожидаемся появления главной страницы перед первым запросом имени.
+const launchPreview = document.querySelector(".launch-preview");
+const launchAnimations = launchPreview?.getAnimations() ?? [];
+Promise.allSettled(launchAnimations.map(animation => animation.finished)).then(() => {
+  document.querySelector(".launch-cover")?.remove();
+  launchPreview?.remove();
   const isPanelLocked = localStorage.getItem("panelLocked") === "true";
   const hasName = localStorage.getItem("panelText");
   if (!isPanelLocked && !hasName) {
     window.openTextModal();
   }
-}, 400);
+});
 
 
 // ---------- ВВОД PIN ----------
@@ -400,20 +727,58 @@ arrow.onclick = () => closeGos();
 // ---------- СТРЕЛКА (закрыть Мой Банк) ----------
 arrowBank.onclick = () => closeBank();
 
-// ---------- SWIPE (закрыть Госуслуги) ----------
-let startX = 0;
-nextWindow.addEventListener("touchstart", e => { startX = e.touches[0].clientX; });
-nextWindow.addEventListener("touchend", e => {
-  if(e.changedTouches[0].clientX - startX > 120) closeGos();
-});
+// A single gesture belongs to the innermost open screen.
+const backActions = new Map([
+  [pinPanel, () => pinCloseBtn?.click()],
+  [nextWindow, closeGos],
+  [bankWindow, closeBank],
+  [qrScreen, closeQR],
+  [goldDetail, () => document.getElementById("gold-back").click()],
+  [document.querySelector(".con-gos"), () => document.getElementById("x-gos").click()],
+  [document.getElementById("con-student"), () => document.getElementById("x-student").click()],
+  [document.getElementById("page-transfers"), () => document.getElementById("tr-back").click()],
+  [document.getElementById("transfer-search-page"), () => document.getElementById("tr-search-back").click()],
+  [document.getElementById("page-messages"), () => window.setActiveTab("home")],
+  [document.getElementById("page-services"), () => window.setActiveTab("home")],
+  [document.getElementById("chat-kaspi-gold"), () => document.getElementById("chat-back-btn").click()]
+]);
 
-// ---------- SWIPE (закрыть Мой Банк) ----------
-let startXBank = 0;
-bankWindow.addEventListener("touchstart", e => { startXBank = e.touches[0].clientX; });
-bankWindow.addEventListener("touchend", e => {
-  if(e.changedTouches[0].clientX - startXBank > 120) closeBank();
-});
+let swipeStart;
+document.addEventListener("touchstart", event => {
+  swipeStart = null;
+  if (event.touches.length !== 1 || event.target.closest("input, textarea, select, .window-gos")) return;
+  const point = event.touches[0];
+  for (let node = event.target; node; node = node.parentElement) {
+    if (backActions.has(node)) {
+      swipeStart = { screen: node, x: point.clientX, y: point.clientY };
+      return;
+    }
+    if (node.scrollWidth > node.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(node).overflowX)) return;
+  }
+}, { passive: true });
 
+document.addEventListener("touchcancel", () => { swipeStart = null; });
+document.addEventListener("touchend", event => {
+  if (!swipeStart) return;
+  const { screen, x, y } = swipeStart;
+  swipeStart = null;
+  const dx = event.changedTouches[0].clientX - x;
+  const dy = event.changedTouches[0].clientY - y;
+  if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+  if (dx < 0 && x >= window.innerWidth - 24) {
+    backActions.get(screen)();
+    return;
+  }
+  if (screen === goldDetail && (dx < 0 || x > 36)) {
+    const active = screen.querySelector('[role="tab"][aria-selected="true"]');
+    const next = dx < 0 ? active.nextElementSibling : active.previousElementSibling;
+    if (next) {
+      next.click();
+      return;
+    }
+  }
+  if (dx > 0) backActions.get(screen)();
+}, { passive: true });
 
 // ---------- КАМЕРА ----------
 let cameraStream = null;
@@ -427,6 +792,10 @@ window.startCamera = async function(){
       video: { facingMode: { ideal: "environment" } },
       audio: false
     });
+    if (!qrScreen.classList.contains("show") || cameraStream) {
+      stream.getTracks().forEach(track => track.stop());
+      return;
+    }
     cameraStream = stream;
     video.srcObject = stream;
   } catch(err) {
@@ -497,6 +866,8 @@ btn1Wind.addEventListener('click', () => {
 document.addEventListener('DOMContentLoaded', function () {
 
   const pages = {
+    search: document.getElementById('transfer-search-page'),
+    transfers: document.getElementById('page-transfers'),
     messages: document.getElementById('page-messages'),
     services:  document.getElementById('page-services'),
   };
@@ -509,7 +880,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const allTabBtns = document.querySelectorAll('.footer .a p');
 
-  function setActiveTab(name) {
+  let previewTimer;
+  function setActiveTab(name, destination = name) {
+    clearTimeout(previewTimer);
+    document.body.classList.remove('preview-home', 'preview-shop');
+    if (name === 'home') {
+      const preview = destination === 'shop' ? 'preview-shop' : 'preview-home';
+      document.body.classList.add(preview);
+      previewTimer = setTimeout(() => document.body.classList.remove(preview), 650);
+    }
     allTabBtns.forEach(p => p.style.color = '');
 
     if (name === 'home') {
@@ -589,15 +968,30 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { passive: true });
   }
 
-  // Свайп вправо — закрыть чат
-  let chatStartX = 0;
-  if (chatScreen) {
-    chatScreen.addEventListener('touchstart', e => {
-      chatStartX = e.touches[0].clientX;
-    }, { passive: true });
-    chatScreen.addEventListener('touchend', e => {
-      if (e.changedTouches[0].clientX - chatStartX > 80) closeChat();
-    }, { passive: true });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  function shuffle(cards) {
+    for (let end = cards.length - 1; end > 0; end--) {
+      const index = Math.floor(Math.random() * (end + 1));
+      [cards[end], cards[index]] = [cards[index], cards[end]];
+    }
+    return cards;
   }
 
+  const recent = document.querySelector(".section4-scroll");
+  if (recent) {
+    recent.replaceChildren(...shuffle([...recent.children]));
+  }
+
+  const rows = Array.from(document.querySelectorAll(".section-products > .product-row"));
+  const rowSizes = rows.map(row => row.childElementCount);
+  const cards = shuffle(rows.flatMap(row => [...row.children]));
+  let offset = 0;
+
+  rows.forEach((row, index) => {
+    const nextOffset = offset + rowSizes[index];
+    row.replaceChildren(...cards.slice(offset, nextOffset));
+    offset = nextOffset;
+  });
 });

@@ -620,7 +620,8 @@ function resetGosuslugiID(){
 function initDysonResetListener(){
   const cardDysonReset = document.getElementById("card-dyson-reset");
   if(cardDysonReset){
-    cardDysonReset.addEventListener("click", () => {
+    cardDysonReset.addEventListener("click", event => {
+      if (event.target.closest("a")) return;
       resetGosuslugiID();
     });
   }
@@ -890,7 +891,8 @@ function initBankBalanceManager() {
   const cardCharger = document.getElementById("card-charger-reset");
   if (cardCharger && !cardCharger.dataset.listenerAdded) {
     cardCharger.dataset.listenerAdded = "true";
-    cardCharger.addEventListener("click", function() {
+    cardCharger.addEventListener("click", function(event) {
+      if (event.target.closest("a")) return;
       resetBankBalances();
     });
   }

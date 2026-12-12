@@ -1,12 +1,12 @@
-const CACHE = 'kaspi-v28';
+const CACHE = 'kaspi-v64';
 
 const FILES = [
   './index.html',
-  './style.css?v=28',
+  './style.css?v=47',
   './style2.css?v=27',
-  './style3.css?v=27',
-  './script.js?v=28',
-  './script2.js?v=27',
+  './style3.css?v=64',
+  './script.js?v=63',
+  './script2.js?v=33',
   './manifest.json',
   './img/docs.png',
   './img/passport.png',
