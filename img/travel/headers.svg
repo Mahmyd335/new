@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 96">
+<style>g.scene{display:none}g:target{display:inline}</style>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#3384ca"/><stop offset="1" stop-color="#b9ddfc"/></linearGradient>
+ <linearGradient id="hull" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e5edf6"/><stop offset=".82" stop-color="#8297ac"/><stop offset="1" stop-color="#455b75"/></linearGradient>
+ <linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#0b1d38"/><stop offset="1" stop-color="#466790"/></linearGradient>
+ <linearGradient id="leaf"><stop stop-color="#375b21"/><stop offset=".65" stop-color="#719337"/><stop offset="1" stop-color="#b7cd5c"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="4"/></filter>
+ <path id="branch" d="M0 0Q38-42 78-7Q56-17 52-14L49-20 49-14 39-16 34-21 36-15 24-13 20-18 21-12Z" fill="url(#leaf)"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h400v96H0z"/>
+<g fill="#fff" opacity=".6" filter="url(#blur)"><ellipse cx="327" cy="68" rx="65" ry="9"/><circle cx="310" cy="61" r="15"/><circle cx="346" cy="53" r="19"/><ellipse cx="133" cy="12" rx="34" ry="4"/><circle cx="120" cy="6" r="8"/></g>
+<g id="air" class="scene">
+ <path d="M0 17L139-8 82 31Z" fill="#f6f9ff"/>
+ <path d="M0 16Q89 13 113 43Q146 60 128 73Q103 91 0 99" fill="url(#hull)"/>
+ <path d="M0 88Q90 84 129 71Q112 88 0 99" fill="#264980"/>
+ <path d="M108 41l-13-2-7-8 13 3zm-16-2-10 1-8-8 11-1zm-13 1-7 3-7-8 6-2z" fill="url(#glass)"/>
+ <path d="M45 42v22H33V42Z" stroke="#94a6b9" fill="none"/>
+ <path d="M0 49h27" stroke="#31465c" stroke-width="4" stroke-dasharray="2 4"/>
+</g>
+<g id="rail" class="scene">
+ <path d="M0 88Q140 91 230 81T400 76V96H0" fill="#99bb63"/>
+ <path d="M0 40L70 24Q112 16 124 42L147 96H0" fill="url(#hull)"/>
+ <path d="M0 46L68 30 87 45 105 96H0" fill="#1d66bc"/>
+ <path d="M71 30Q90 25 111 32L132 70Q109 76 96 69Z" fill="url(#glass)"/>
+ <path d="M0 57L47 44 61 87H0" fill="#182f4e"/>
+ <path d="M0 42L16 37 37 96H0" fill="#ed9c26"/>
+ <path d="M104 86h34" stroke="#405375" stroke-width="7"/>
+ <path d="M104 85h8m19 0h7" stroke="white" stroke-width="4"/>
+</g>
+<g id="tour" class="scene" transform="translate(65 56)">
+ <path d="M-4 0L-14 55H-2L2 0" fill="#776440"/>
+ <use href="#branch" transform="rotate(0) scale(1 1)"/>
+ <use href="#branch" transform="rotate(36) scale(0.83 1)"/>
+ <use href="#branch" transform="rotate(72) scale(1 1)"/>
+ <use href="#branch" transform="rotate(108) scale(0.83 1)"/>
+ <use href="#branch" transform="rotate(144) scale(1 1)"/>
+ <use href="#branch" transform="rotate(180) scale(0.83 1)"/>
+ <use href="#branch" transform="rotate(216) scale(1 1)"/>
+ <use href="#branch" transform="rotate(252) scale(0.83 1)"/>
+ <use href="#branch" transform="rotate(288) scale(1 1)"/>
+ <use href="#branch" transform="rotate(324) scale(0.83 1)"/>
+</g></svg>
