@@ -1,0 +1,23 @@
+#device-login {
+  align-self:center; justify-self:center; display:grid; justify-items:center; gap:2px;
+  min-width:44px; min-height:44px; padding:0; transform:translateX(-4vw);
+  border:none; background:none; color:#345375; cursor:pointer;
+  font:500 12px/1.2 -apple-system,Roboto,sans-serif;
+}
+#device-login svg {
+  width:clamp(25px,7vw,34px); fill:none; stroke:currentColor;
+  stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round;
+}
+#pin-title {white-space:nowrap; font-size:min(4.25vw,18px)}
+#device-setup {
+  margin:auto; padding:22px; width:min(88vw,360px); box-sizing:border-box;
+  background:white; color:#202530; border:0; border-radius:20px;
+  font:400 16px/1.4 -apple-system,Roboto,sans-serif;
+}
+#device-setup::backdrop {background:#10182966}
+#device-setup h2 {font-size:20px; margin:0}
+#device-setup p {margin:14px 0}
+#device-setup p:empty {display:none}
+#device-setup button {width:100%; background:white; border:0; border-radius:12px; padding:13px; color:#185ac7; font:inherit; cursor:pointer}
+#device-setup #device-create {background:#185ac7; color:white}
+#device-create:disabled {opacity:.6}

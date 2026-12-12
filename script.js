@@ -7,7 +7,7 @@ let accessGranted = false;
 let pendingAction = null;
 let pinTimer;
 let checkingPin = false;
-let faceIdAvailable = false;
+
 
 const btnGos = document.getElementById("brt-gos");
 const btnBank = document.getElementById("btn-moy-bank");
@@ -23,41 +23,80 @@ const qrScreen  = document.getElementById("qr-screen");
 const goldDetail = document.getElementById("gold-details");
 const qrAnchor = document.createComment("QR");
 qrScreen.before(qrAnchor);
-const pinFeedback = document.getElementById("pin-feedback");
-const faceIdSetup = document.getElementById("face-id-setup");
-const faceIdEnable = document.getElementById("face-id-enable");
-const faceIdSkip = document.getElementById("face-id-skip");
-const faceIdFeedback = document.getElementById("face-id-feedback");
+const pinTitle = document.getElementById("pin-title");
+const deviceLogin = document.getElementById("device-login");
+const setup = document.getElementById("device-setup");
+const createKey = document.getElementById("device-create");
+const skipKey = document.getElementById("device-skip");
+const setupStatus = setup.querySelector('[role="status"]');
+let enrollAfterPin = false;
+let setupConfirmedByPin = false;
+let deviceRequest = null;
 
-const credentialKey = "demoDeviceCredential";
-const isIPhonePwa = /iPhone/i.test(navigator.userAgent) &&
-  (navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches);
-const supportsFaceId = isIPhonePwa && window.isSecureContext && navigator.credentials &&
-  typeof faceIdSetup.showModal === "function" &&
-  typeof window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable === "function";
+deviceLogin.onclick = async () => {
+  if (!pendingAction || checkingPin || deviceRequest) return;
+  if (!window.devicePasskey?.supported) {
+    pinTitle.textContent = "Face ID недоступен. Введите PIN";
+    return;
+  }
+  const request = new AbortController();
+  deviceRequest = request;
+  deviceLogin.disabled = true;
+  try {
+    const saved = devicePasskey.read();
+    if (!saved) {
+      resetPin();
+      enrollAfterPin = true;
+      pinTitle.textContent = "Введите PIN для настройки Face ID";
+      return;
+    }
+    await devicePasskey.verify(saved, request.signal);
+    if (deviceRequest !== request || !pendingAction) return;
+    resetPin();
+    pinPanel.classList.remove("show");
+    completeAccess();
+  } catch {
+    if (!request.signal.aborted) pinTitle.textContent = "Вход не подтверждён. Введите PIN";
+  } finally {
+    if (deviceRequest === request) {
+      deviceRequest = null;
+      deviceLogin.disabled = false;
+    }
+  }
+};
 
-if (supportsFaceId) {
-  window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()
-    .then(available => { faceIdAvailable = available; })
-    .catch(() => {});
-}
-
-function randomBytes(length) {
-  return crypto.getRandomValues(new Uint8Array(length));
-}
-
-function encodeCredentialId(rawId) {
-  return btoa(String.fromCharCode(...new Uint8Array(rawId)));
-}
-
+createKey.onclick = async () => {
+  if (!setup.open || !setupConfirmedByPin || deviceRequest) return;
+  const request = new AbortController();
+  deviceRequest = request;
+  createKey.disabled = true;
+  try {
+    await devicePasskey.enroll(request.signal);
+    if (!request.signal.aborted) setup.close();
+  } catch {
+    setupStatus.textContent = "Ключ не создан. Можно повторить или продолжить с PIN.";
+  } finally {
+    if (deviceRequest === request) deviceRequest = null;
+    createKey.disabled = false;
+  }
+};
+skipKey.onclick = () => setup.close();
+setup.onclose = () => {
+  if (!setupConfirmedByPin) return;
+  setupConfirmedByPin = false;
+  deviceRequest?.abort();
+  deviceRequest = null;
+  if (enrollAfterPin && pendingAction) completeAccess();
+};
 function completeAccess() {
+  enrollAfterPin = false;
   const action = pendingAction;
   pendingAction = null;
   accessGranted = true;
   action();
 }
 
-async function requestAccess(action) {
+function requestAccess(action) {
   if (accessGranted) {
     action();
     return;
@@ -65,80 +104,9 @@ async function requestAccess(action) {
   if (pendingAction) return;
 
   pendingAction = action;
-  const savedCredential = supportsFaceId ? localStorage.getItem(credentialKey) : null;
-  pinFeedback.textContent = "";
-
-  if (savedCredential) {
-    try {
-      const credential = await navigator.credentials.get({
-        publicKey: {
-          challenge: randomBytes(32),
-          allowCredentials: [{
-            type: "public-key",
-            id: Uint8Array.from(atob(savedCredential), byte => byte.charCodeAt(0)),
-            transports: ["internal"]
-          }],
-          userVerification: "required",
-          timeout: 30000
-        }
-      });
-      // WebAuthn сообщает о присутствии и проверке пользователя в данных аутентификатора.
-      const flags = new Uint8Array(credential.response.authenticatorData)[32];
-      if ((flags & 0x05) !== 0x05 || encodeCredentialId(credential.rawId) !== savedCredential) {
-        throw new Error("Проверка устройства не пройдена");
-      }
-    } catch {
-      pinFeedback.textContent = "Face ID не подтвердился. Введите код доступа.";
-      pinPanel.classList.add("show");
-      return;
-    }
-    completeAccess();
-    return;
-  }
-
+  pinTitle.textContent = "Код доступа";
   pinPanel.classList.add("show");
 }
-
-faceIdEnable.addEventListener("click", async () => {
-  faceIdEnable.disabled = true;
-  faceIdSkip.disabled = true;
-  faceIdFeedback.textContent = "";
-  try {
-    const credential = await navigator.credentials.create({
-      publicKey: {
-        challenge: randomBytes(32),
-        rp: { name: "Демо-PWA" },
-        user: {
-          id: randomBytes(32),
-          name: "demo-access",
-          displayName: "Доступ к демо"
-        },
-        pubKeyCredParams: [{ type: "public-key", alg: -7 }],
-        authenticatorSelection: {
-          authenticatorAttachment: "platform",
-          residentKey: "required",
-          requireResidentKey: true,
-          userVerification: "required"
-        },
-        timeout: 60000
-      }
-    });
-    localStorage.setItem(credentialKey, encodeCredentialId(credential.rawId));
-  } catch {
-    faceIdFeedback.textContent = "Не удалось настроить Face ID. Можно попробовать снова или продолжить с кодом.";
-    return;
-  } finally {
-    faceIdEnable.disabled = false;
-    faceIdSkip.disabled = false;
-  }
-  faceIdSetup.close();
-});
-
-faceIdSkip.addEventListener("click", () => faceIdSetup.close());
-faceIdSetup.addEventListener("cancel", event => {
-  if (faceIdEnable.disabled) event.preventDefault();
-});
-faceIdSetup.addEventListener("close", completeAccess);
 
 // ---------- ОТКРЫТИЕ ОКОН (С МЯГКОЙ ЗАДЕРЖКОЙ И ПЛАВНОСТЬЮ) ----------
 function openGos(){
@@ -561,6 +529,11 @@ const pinCloseBtn = document.querySelector(".panel-box3 img[src*='x.png']");
 if (pinCloseBtn) {
   pinCloseBtn.style.cursor = "pointer";
   pinCloseBtn.onclick = () => {
+    deviceRequest?.abort();
+    deviceRequest = null;
+    deviceLogin.disabled = false;
+    enrollAfterPin = false;
+    setupConfirmedByPin = false;
     clearTimeout(pinTimer);
     pinPanel.classList.remove("show");
     loader.classList.remove("show");
@@ -660,9 +633,55 @@ window.openTextModal = function(onDone) {
 
 // Дожидаемся появления главной страницы перед первым запросом имени.
 const launchPreview = document.querySelector(".launch-preview");
+// Измеряем элементы главной страницы вместе с их реальными отступами.
+function drawLaunchPreview() {
+  const frame = launchPreview.getBoundingClientRect();
+  const blocks = document.createDocumentFragment();
+  function add(rect, radius, inset = 0) {
+    if (!rect.width || !rect.height || rect.bottom <= frame.top ||
+        rect.top >= frame.bottom || rect.left >= frame.right || rect.right <= frame.left) return;
+    const block = document.createElement("i");
+    Object.assign(block.style, {
+      left: (rect.left - frame.left + inset) + "px",
+      top: (rect.top - frame.top + inset) + "px",
+      width: (rect.width - 2 * inset) + "px",
+      height: (rect.height - 2 * inset) + "px",
+      borderRadius: radius
+    });
+    blocks.append(block);
+  }
+  document.querySelectorAll(".section2 .box > :is(img, svg)").forEach(icon => {
+    const rect = icon.getBoundingClientRect();
+    // У иконок сервисов есть прозрачные поля.
+    add(rect, "6px", rect.width * 0.2);
+  });
+  document.querySelectorAll(".section3 .box3 img, .section4 .box4-img-wrap, .section-filters .filter-btn, .section-products .product-img-wrap").forEach(item => {
+    const rect = item.getBoundingClientRect();
+    if (rect.top < frame.bottom) add(rect, getComputedStyle(item).borderRadius);
+  });
+  const range = document.createRange();
+  document.querySelectorAll(".section2 .box p, .section3 .box3 p, .section4-title, .box4-info > *, .section-products .product-info > *").forEach(label => {
+    const rect = label.getBoundingClientRect();
+    if (rect.top >= frame.bottom || rect.left >= frame.right || rect.right <= frame.left) return;
+    range.selectNodeContents(label);
+    const text = range.getBoundingClientRect();
+    const left = Math.max(rect.left, text.left);
+    const right = Math.min(rect.right, text.right);
+    if (right > left) add(new DOMRect(left, rect.top + rect.height * 0.1, right - left, rect.height * 0.8), "4px");
+  });
+  launchPreview.replaceChildren(blocks);
+}
+const previewObserver = new ResizeObserver(drawLaunchPreview);
+if (launchPreview) {
+  drawLaunchPreview();
+  document.querySelectorAll(".launch-preview, .section2, .section3, .section4, .section-filters, .section2 .box p").forEach(el => previewObserver.observe(el));
+  window.addEventListener("scroll", drawLaunchPreview, { passive: true });
+}
 const launchAnimations = launchPreview?.getAnimations() ?? [];
 Promise.allSettled(launchAnimations.map(animation => animation.finished)).then(() => {
   document.querySelector(".launch-cover")?.remove();
+  previewObserver.disconnect();
+  window.removeEventListener('scroll', drawLaunchPreview);
   launchPreview?.remove();
   const isPanelLocked = localStorage.getItem("panelLocked") === "true";
   const hasName = localStorage.getItem("panelText");
@@ -674,7 +693,7 @@ Promise.allSettled(launchAnimations.map(animation => animation.finished)).then((
 
 // ---------- ВВОД PIN ----------
 window.press = function(num){
-  if (!pinPanel.classList.contains("show") || checkingPin) return;
+  if (!pinPanel.classList.contains("show") || checkingPin || deviceRequest) return;
 
   code += num;
   updateDots();
@@ -695,12 +714,13 @@ window.press = function(num){
       pinPanel.classList.remove("show");
       resetPin();
       checkingPin = false;
-      if (faceIdAvailable && !localStorage.getItem(credentialKey)) {
-        faceIdFeedback.textContent = "";
-        faceIdSetup.showModal();
-      } else {
-        completeAccess();
+      if (enrollAfterPin) {
+        setupConfirmedByPin = true;
+        setupStatus.textContent = "";
+        setup.showModal();
+        return;
       }
+      completeAccess();
     }, 400);
   }, 200);
 };

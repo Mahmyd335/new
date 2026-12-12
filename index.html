@@ -22,11 +22,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" type="text/css" href="./style.css?v=93">
+  <link rel="stylesheet" type="text/css" href="./style.css?v=97">
   <link rel="stylesheet" type="text/css" href="./style2.css?v=83">
-  <link rel="stylesheet" type="text/css" href="./style3.css?v=90">
+  <link rel="stylesheet" type="text/css" href="./style3.css?v=94">
   <link rel="stylesheet" href="./travel.css?v=92">
   <script defer src="./travel.js?v=92"></script>
+  <link rel="stylesheet" href="./work.css?v=95">
+  <script defer src="./work.js?v=95"></script>
+  <link rel="stylesheet" href="./device-login.css?v=98">
+  <script defer src="./device-login.js?v=98"></script>
   <script>
     // Перерегистрируем SW если уже есть старый
     if ('serviceWorker' in navigator) {
@@ -42,14 +46,7 @@
   <div class="launch-cover" aria-hidden="true">
     <div class="launch-logo"><img src="./img/kaspi.png" alt="" fetchpriority="high"></div>
   </div>
-  <div class="launch-preview" aria-hidden="true">
-    <div class="launch-services">
-      <i></i><i></i><i></i><i></i>
-      <i></i><i></i><i></i><i></i>
-    </div>
-    <div class="launch-offers"><i></i><i></i><i></i><i></i></div>
-    <div class="launch-products"><i></i><i></i><i></i></div>
-  </div>
+  <div class="launch-preview" aria-hidden="true"></div>
 
 	<div class="header">
 		<div class="search-box">
@@ -108,7 +105,7 @@
 				<img src="./img/image%207.png">
 				<p>Госуслуги</p>
 			</div>
-			<div class="box">
+			<div class="box" id="btn-work" role="button" tabindex="0">
 				<svg class="home-work" viewBox="0 0 24 24" fill="none" stroke="#ec4938" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<path d="M9 20H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v2M8 6V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1M2 11h9"/>
 					<circle cx="15.5" cy="15.5" r="4.5"/>
@@ -1303,8 +1300,8 @@
 		<div class="p1"><p>Забыли код доступа?</p></div>
 
 		<div class="panel-box">
-			<div class="title">Код доступа</div>
-			<p id="pin-feedback" role="status"></p>
+			<div class="title" id="pin-title" role="status">Код доступа</div>
+			
 			<div class="dots">
 				<span class="dot"></span>
 				<span class="dot"></span>
@@ -1335,7 +1332,12 @@
 
 	<div class="bottom">
 
-	<div></div>
+	<button id="device-login" type="button" aria-label="Вход с Face ID">
+		<svg viewBox="0 0 48 48" aria-hidden="true">
+			<path d="M4 15V9Q4 4 9 4H15M33 4H39Q44 4 44 9V15M44 33V39Q44 44 39 44H33M15 44H9Q4 44 4 39V33M15 16V20M33 16V20M24 16V26Q24 28 21 28M16 33Q24 40 32 33"/>
+		</svg>
+        Face ID
+	</button>
 
 	<div class="zero" onclick="press(0)">
 	0
@@ -1356,13 +1358,14 @@
 
 	
 
-	<dialog id="face-id-setup" aria-labelledby="face-id-title" aria-describedby="face-id-description">
-		<h2 id="face-id-title">Доступ к демо</h2>
-		<p id="face-id-description">Подключите системное подтверждение iPhone, чтобы открывать разделы приложения с Face ID.</p>
-		<button type="button" id="face-id-enable" autofocus>Включить Face ID</button>
-		<button type="button" id="face-id-skip">Продолжить с кодом</button>
-		<p id="face-id-feedback" role="status"></p>
-	</dialog>
+	<dialog id="device-setup" aria-labelledby="device-heading">
+  <h2 id="device-heading">Настроить Face ID?</h2>
+  <p>Создайте ключ доступа для этого макета. При следующем входе нажмите Face ID и подтвердите вход на устройстве.</p>
+  <button type="button" id="device-create">Создать ключ доступа</button>
+  <button type="button" id="device-skip">Продолжить с PIN</button>
+  <p role="status"></p>
+</dialog>
+	
 	<div id="loader" class="loader-overlay">
 		<div class="spinner"></div>
 	</div>
@@ -1836,7 +1839,7 @@
     </div>
   </dialog>
 
-	<script src="./script.js?v=91"></script>
+	<script src="./script.js?v=98"></script>
 	<script src="./script2.js?v=81"></script>
 
 	<script>
@@ -2365,6 +2368,7 @@
     </div>
   </div>
 
+<dialog id="work" aria-label="Kaspi Работа"></dialog>
 <dialog id="travel" aria-label="Kaspi Travel">
   <div class="tv-intro" role="status">
     <img src="./img/travel/launch.svg" alt="">
