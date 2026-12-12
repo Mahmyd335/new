@@ -994,17 +994,13 @@ body { padding-top: var(--safe-top); }
   top: var(--safe-top);
   height: calc(100vh - var(--safe-top));
 }
-@media (display-mode: standalone) {
-  /* Keep white status icons readable on the light screens below the Gold dialog. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0 0 auto;
-    height: var(--safe-top);
-    background: #333338;
-    pointer-events: none;
-    z-index: 10001;
-  }
+.header::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: var(--safe-top);
+  background: inherit;
+  pointer-events: none;
 }
 .gold-details {
   box-sizing:border-box;
@@ -1481,11 +1477,7 @@ body { padding-top: var(--safe-top); }
   background: var(--placeholder);
   border-radius: 5px;
 }
-.launch-banners {
-  grid-template-columns: repeat(3, 40vw);
-  height: 12vh;
-}
-.launch-banners i, .launch-products i { border-radius: 12px; }
+.launch-products i { border-radius: 12px; }
 .launch-services {
   grid-template-columns: repeat(4, 1fr);
   justify-items: center;

@@ -736,6 +736,7 @@ arrowBank.onclick = () => closeBank();
 
 // A single gesture belongs to the innermost open screen.
 const backActions = new Map([
+  [document.getElementById("travel"), () => document.getElementById("travel").dispatchEvent(new Event("cancel", {cancelable:true}))],
   [pinPanel, () => pinCloseBtn?.click()],
   [nextWindow, closeGos],
   [document.getElementById("section2-wind"), () => document.getElementById("gov-history-back").click()],
