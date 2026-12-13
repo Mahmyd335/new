@@ -1,9 +1,10 @@
-const CACHE = 'kaspi-v98';
+const CACHE = 'kaspi-v100';
 
 const FILES = [
   './index.html',
-  './device-login.css?v=98',
-  './device-login.js?v=98',
+  './product.css?v=100',
+  './catalog.js?v=100',
+  './product.js?v=100',
   './work.css?v=95',
   './work.js?v=95',
   './img/work-intro.png',
@@ -16,9 +17,9 @@ const FILES = [
   ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 21, 22, 23].map(i => './img/travel/' + i + '.jpg'),
   './style.css?v=97',
   './style2.css?v=83',
-  './style3.css?v=94',
-  './script.js?v=98',
-  './script2.js?v=81',
+  './style3.css?v=100',
+  './script.js?v=99',
+  './script2.js?v=100',
   './manifest.json',
   './img/gos/image 1.png',
   './img/gos/image 2.png',

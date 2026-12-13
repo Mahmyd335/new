@@ -23,73 +23,7 @@ const qrScreen  = document.getElementById("qr-screen");
 const goldDetail = document.getElementById("gold-details");
 const qrAnchor = document.createComment("QR");
 qrScreen.before(qrAnchor);
-const pinTitle = document.getElementById("pin-title");
-const deviceLogin = document.getElementById("device-login");
-const setup = document.getElementById("device-setup");
-const createKey = document.getElementById("device-create");
-const skipKey = document.getElementById("device-skip");
-const setupStatus = setup.querySelector('[role="status"]');
-let enrollAfterPin = false;
-let setupConfirmedByPin = false;
-let deviceRequest = null;
-
-deviceLogin.onclick = async () => {
-  if (!pendingAction || checkingPin || deviceRequest) return;
-  if (!window.devicePasskey?.supported) {
-    pinTitle.textContent = "Face ID недоступен. Введите PIN";
-    return;
-  }
-  const request = new AbortController();
-  deviceRequest = request;
-  deviceLogin.disabled = true;
-  try {
-    const saved = devicePasskey.read();
-    if (!saved) {
-      resetPin();
-      enrollAfterPin = true;
-      pinTitle.textContent = "Введите PIN для настройки Face ID";
-      return;
-    }
-    await devicePasskey.verify(saved, request.signal);
-    if (deviceRequest !== request || !pendingAction) return;
-    resetPin();
-    pinPanel.classList.remove("show");
-    completeAccess();
-  } catch {
-    if (!request.signal.aborted) pinTitle.textContent = "Вход не подтверждён. Введите PIN";
-  } finally {
-    if (deviceRequest === request) {
-      deviceRequest = null;
-      deviceLogin.disabled = false;
-    }
-  }
-};
-
-createKey.onclick = async () => {
-  if (!setup.open || !setupConfirmedByPin || deviceRequest) return;
-  const request = new AbortController();
-  deviceRequest = request;
-  createKey.disabled = true;
-  try {
-    await devicePasskey.enroll(request.signal);
-    if (!request.signal.aborted) setup.close();
-  } catch {
-    setupStatus.textContent = "Ключ не создан. Можно повторить или продолжить с PIN.";
-  } finally {
-    if (deviceRequest === request) deviceRequest = null;
-    createKey.disabled = false;
-  }
-};
-skipKey.onclick = () => setup.close();
-setup.onclose = () => {
-  if (!setupConfirmedByPin) return;
-  setupConfirmedByPin = false;
-  deviceRequest?.abort();
-  deviceRequest = null;
-  if (enrollAfterPin && pendingAction) completeAccess();
-};
 function completeAccess() {
-  enrollAfterPin = false;
   const action = pendingAction;
   pendingAction = null;
   accessGranted = true;
@@ -104,7 +38,6 @@ function requestAccess(action) {
   if (pendingAction) return;
 
   pendingAction = action;
-  pinTitle.textContent = "Код доступа";
   pinPanel.classList.add("show");
 }
 
@@ -529,11 +462,6 @@ const pinCloseBtn = document.querySelector(".panel-box3 img[src*='x.png']");
 if (pinCloseBtn) {
   pinCloseBtn.style.cursor = "pointer";
   pinCloseBtn.onclick = () => {
-    deviceRequest?.abort();
-    deviceRequest = null;
-    deviceLogin.disabled = false;
-    enrollAfterPin = false;
-    setupConfirmedByPin = false;
     clearTimeout(pinTimer);
     pinPanel.classList.remove("show");
     loader.classList.remove("show");
@@ -693,7 +621,7 @@ Promise.allSettled(launchAnimations.map(animation => animation.finished)).then((
 
 // ---------- ВВОД PIN ----------
 window.press = function(num){
-  if (!pinPanel.classList.contains("show") || checkingPin || deviceRequest) return;
+  if (!pinPanel.classList.contains("show") || checkingPin) return;
 
   code += num;
   updateDots();
@@ -714,12 +642,6 @@ window.press = function(num){
       pinPanel.classList.remove("show");
       resetPin();
       checkingPin = false;
-      if (enrollAfterPin) {
-        setupConfirmedByPin = true;
-        setupStatus.textContent = "";
-        setup.showModal();
-        return;
-      }
       completeAccess();
     }, 400);
   }, 200);

@@ -1568,3 +1568,10 @@ body { padding-top: var(--safe-top); }
   0%, 65% { visibility: visible; opacity: 1; }
   100% { visibility: visible; opacity: 0; }
 }
+
+/* The product view uses its own styles inside a shadow root. */
+html:has(#product-page[open]),body:has(#product-page[open]){overflow:hidden}
+[data-item]{cursor:pointer}
+#product-page{position:fixed;inset:0;border:0;margin:auto;padding:0;width:100%;max-width:500px;height:100dvh;max-height:none;overflow:hidden;background:white}
+#product-page::backdrop{background:#15191e66}
+#product-page>div{height:100%;container-type:inline-size}

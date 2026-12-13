@@ -24,13 +24,11 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" type="text/css" href="./style.css?v=97">
   <link rel="stylesheet" type="text/css" href="./style2.css?v=83">
-  <link rel="stylesheet" type="text/css" href="./style3.css?v=94">
+  <link rel="stylesheet" type="text/css" href="./style3.css?v=100">
   <link rel="stylesheet" href="./travel.css?v=92">
   <script defer src="./travel.js?v=92"></script>
   <link rel="stylesheet" href="./work.css?v=95">
   <script defer src="./work.js?v=95"></script>
-  <link rel="stylesheet" href="./device-login.css?v=98">
-  <script defer src="./device-login.js?v=98"></script>
   <script>
     // Перерегистрируем SW если уже есть старый
     if ('serviceWorker' in navigator) {
@@ -41,6 +39,9 @@
       });
     }
   </script>
+  <link rel="preload" as="style" href="./product.css?v=100">
+  <script defer src="./catalog.js?v=100"></script>
+  <script defer src="./product.js?v=100"></script>
 </head>
 <body>
   <div class="launch-cover" aria-hidden="true">
@@ -145,13 +146,13 @@
 			<h2 class="section4-title" id="recently-viewed-title">Вы недавно смотрели</h2>
 		</div>
 		<div class="section4-scroll" role="region" aria-labelledby="recently-viewed-title" tabindex="0">
-			<div class="box4-new">
+			<div class="box4-new" data-item="57">
 				<div class="box4-img-wrap">
 					<img src="./img/image%2036.png" alt="">
 				</div>
 				<div class="box4-info">
 					<p class="box4-price">699 000 ₸</p>
-					<p class="box4-name">PIXEL i5-10400F / RTX 3060 12 Гб / 16 Гб / 0 Гб SSD 512 Гб / Win 10</p>
+					<p class="box4-name">PIXEL i5-10400F / RTX 3060 12 Гб / 16 Гб / SSD 512 Гб / Win 10</p>
 					<div class="box4-rating">
 						<span class="box4-score">4.8</span>
 						<span class="box4-stars" aria-hidden="true">★</span>
@@ -159,9 +160,9 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="58">
 				<div class="box4-img-wrap">
-					<img src="./img/image%2037.png" alt="">
+					<img src="https://klyaksa.news/uploads/catalog/monitors/xiaomi-redmi-g27q-240hz-p27qda-rg.webp" alt="">
 				</div>
 				<div class="box4-info">
 					<p class="box4-price">102 450 ₸</p>
@@ -173,7 +174,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="59">
 				<div class="box4-img-wrap">
 					<img src="./img/image%2038.png" alt="">
 				</div>
@@ -187,7 +188,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="60">
 				<div class="box4-img-wrap">
 					<img src="./img/image%2039.png" alt="">
 				</div>
@@ -201,7 +202,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="1">
 				<div class="box4-img-wrap">
 					<img src="./img/shop/img%201.png" alt="" loading="lazy" decoding="async">
 				</div>
@@ -215,7 +216,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="4">
 				<div class="box4-img-wrap">
 					<img src="https://gadgetstore.kz/wa-data/public/shop/products/15/09/915/images/2629/2629.0x250.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -229,7 +230,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="16">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/293241_1a.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -243,7 +244,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="18">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/stiralnaya_mashina_lg_f2y1ns3w_288611_01.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -257,7 +258,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="21">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/278198_1z.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -271,7 +272,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="24">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/naushniki_marshall_major_5_black_287796_01.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -285,7 +286,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="25">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/297926__1___.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -299,7 +300,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="28">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/297948_1.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -313,7 +314,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="29">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/302623_1.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -327,7 +328,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="32">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/301027_1.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -341,7 +342,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="34">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/298707_1.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -355,7 +356,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="37">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/287543_1.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -369,7 +370,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="40">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/291882_1.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -383,7 +384,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="42">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/294099_1.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -397,7 +398,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="48">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/264781_1.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -411,7 +412,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="50">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/igrovaya_konsol_retro_genesis_modern_wireless_300_igr_conskdn93_272808_1.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -425,7 +426,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="52">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/8797214048286.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -439,7 +440,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="53">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/300137_1.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -453,7 +454,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="54">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/286429_1a.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -467,7 +468,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="box4-new">
+			<div class="box4-new" data-item="55">
 				<div class="box4-img-wrap">
 					<img src="https://api.technodom.kz/f3/api/v1/images/272/272/297115_1.jpg" alt="" loading="lazy" decoding="async">
 				</div>
@@ -496,7 +497,7 @@
 
 	<section class="section-products" aria-label="Каталог товаров">
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="1">
 				<div class="product-img-wrap"><img src="./img/shop/img%201.png" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">779 990 ₸</p>
@@ -508,7 +509,7 @@
 					<p class="product-payment" title="Примерный платёж: 32 500 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 32 500 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий.">≈ 32 500 ₸ ×24</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="2">
 				<div class="product-img-wrap"><img src="https://sonycenter.kz/image/cache/catalog/products/playstation/PS5-Slim/PS5-Slim-600x600.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">389 900 ₸</p>
@@ -523,7 +524,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="3">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/kholodilnik_indesit_ds_4180_g_284693_02.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">157 920 ₸</p>
@@ -535,7 +536,7 @@
 					<p class="product-payment" title="Примерный платёж: 13 160 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 13 160 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 13 160 ₸ ×12</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="4">
 				<div class="product-img-wrap"><img src="https://gadgetstore.kz/wa-data/public/shop/products/15/09/915/images/2629/2629.0x250.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">134 900 ₸</p>
@@ -550,7 +551,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="5">
 				<div class="product-img-wrap"><img src="./img/shop/img%205.png" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">99 400 ₸</p>
@@ -562,7 +563,7 @@
 					<p class="product-payment" title="Примерный платёж: 11 044 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 11 044 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 11 044 ₸ ×9</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="6">
 				<div class="product-img-wrap"><img src="./img/shop/img%206.png" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">260 200 ₸</p>
@@ -577,7 +578,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="7">
 				<div class="product-img-wrap"><img src="./img/shop/img%207.png" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">43 938 ₸</p>
@@ -590,7 +591,7 @@
 					<p class="product-status">Последняя найденная цена</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="8">
 				<div class="product-img-wrap"><img src="./img/shop/img%208.png" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">458 080 ₸</p>
@@ -606,7 +607,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card" id="card-charger-reset">
+			<article class="product-card" data-item="9">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/293367_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">13 990 ₸</p>
@@ -618,7 +619,7 @@
 					<p class="product-payment" title="Примерный платёж: 4 663 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 4 663 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий.">≈ 4 663 ₸ ×3</p>
 				</div>
 			</article>
-			<article class="product-card" id="card-dyson-reset">
+			<article class="product-card" data-item="10">
 				<div class="product-img-wrap"><img src="https://object.pscloud.io/cms/cms/Photo/img_0_851_147_0_1_5qAcHM.webp" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">309 990 ₸</p>
@@ -634,7 +635,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="11">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/302075_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">89 990 ₸</p>
@@ -646,7 +647,7 @@
 					<p class="product-payment" title="Примерный платёж: 9 999 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 9 999 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 9 999 ₸ ×9</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="12">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/304443_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">84 990 ₸</p>
@@ -661,7 +662,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="13">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/298766_1w.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">279 990 ₸</p>
@@ -673,7 +674,7 @@
 					<p class="product-payment" title="Примерный платёж: 23 333 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 23 333 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 23 333 ₸ ×12</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="14">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/300939_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">385 990 ₸</p>
@@ -688,7 +689,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="15">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/306304_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">449 990 ₸</p>
@@ -700,7 +701,7 @@
 					<p class="product-payment" title="Примерный платёж: 18 750 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 18 750 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий.">≈ 18 750 ₸ ×24</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="16">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/293241_1a.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">279 990 ₸</p>
@@ -715,7 +716,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="17">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/300106_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">59 990 ₸</p>
@@ -727,7 +728,7 @@
 					<p class="product-payment" title="Примерный платёж: 9 998 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 9 998 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий.">≈ 9 998 ₸ ×6</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="18">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/stiralnaya_mashina_lg_f2y1ns3w_288611_01.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">174 990 ₸</p>
@@ -742,7 +743,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="19">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/292523_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">174 990 ₸</p>
@@ -754,7 +755,7 @@
 					<p class="product-payment" title="Примерный платёж: 19 443 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 19 443 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 19 443 ₸ ×9</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="20">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/vertikalnyj_pylesos_deerma_dx700s_chernyj_269217_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">18 990 ₸</p>
@@ -769,7 +770,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="21">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/278198_1z.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">59 990 ₸</p>
@@ -781,7 +782,7 @@
 					<p class="product-payment" title="Примерный платёж: 6 666 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 6 666 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 6 666 ₸ ×9</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="22">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/288036_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">13 490 ₸</p>
@@ -796,7 +797,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="23">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/284053_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">6 990 ₸</p>
@@ -808,7 +809,7 @@
 					<p class="product-payment" title="Примерный платёж: 2 330 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 2 330 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий.">≈ 2 330 ₸ ×3</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="24">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/naushniki_marshall_major_5_black_287796_01.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">59 890 ₸</p>
@@ -823,7 +824,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="25">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/297926__1___.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">189 890 ₸</p>
@@ -835,7 +836,7 @@
 					<p class="product-payment" title="Примерный платёж: 15 824 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 15 824 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 15 824 ₸ ×12</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="26">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/296304_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">269 990 ₸</p>
@@ -850,7 +851,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="27">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/298503_13.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">314 990 ₸</p>
@@ -862,7 +863,7 @@
 					<p class="product-payment" title="Примерный платёж: 17 499 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 17 499 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 17 499 ₸ ×18</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="28">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/297948_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">194 990 ₸</p>
@@ -877,7 +878,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="29">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/302623_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">909 990 ₸</p>
@@ -889,7 +890,7 @@
 					<p class="product-payment" title="Примерный платёж: 37 916 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 37 916 ₸ в месяц. Срок 24 мес. Расчёт от цены без комиссий.">≈ 37 916 ₸ ×24</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="30">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/300639_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">109 990 ₸</p>
@@ -904,7 +905,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="31">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/297936_1___.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">229 990 ₸</p>
@@ -916,7 +917,7 @@
 					<p class="product-payment" title="Примерный платёж: 19 166 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 19 166 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 19 166 ₸ ×12</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="32">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/301027_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">549 990 ₸</p>
@@ -931,7 +932,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="33">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/298760_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">379 990 ₸</p>
@@ -943,7 +944,7 @@
 					<p class="product-payment" title="Примерный платёж: 21 111 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 21 111 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 21 111 ₸ ×18</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="34">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/298707_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">319 990 ₸</p>
@@ -958,7 +959,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="35">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/293234_1a.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">179 990 ₸</p>
@@ -970,7 +971,7 @@
 					<p class="product-payment" title="Примерный платёж: 14 999 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 14 999 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 14 999 ₸ ×12</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="36">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/296459_1ddd.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">462 990 ₸</p>
@@ -985,7 +986,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="37">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/287543_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">199 990 ₸</p>
@@ -997,7 +998,7 @@
 					<p class="product-payment" title="Примерный платёж: 16 666 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 16 666 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 16 666 ₸ ×12</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="38">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/301691_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">319 990 ₸</p>
@@ -1012,7 +1013,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="39">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/22510_2.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">41 990 ₸</p>
@@ -1024,7 +1025,7 @@
 					<p class="product-payment" title="Примерный платёж: 6 998 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 6 998 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий.">≈ 6 998 ₸ ×6</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="40">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/291882_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">128 990 ₸</p>
@@ -1039,7 +1040,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="41">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/291753_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">239 990 ₸</p>
@@ -1051,7 +1052,7 @@
 					<p class="product-payment" title="Примерный платёж: 19 999 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 19 999 ₸ в месяц. Срок 12 мес. Расчёт от цены без комиссий.">≈ 19 999 ₸ ×12</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="42">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/294099_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">164 990 ₸</p>
@@ -1066,7 +1067,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="43">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/292503_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">25 890 ₸</p>
@@ -1078,7 +1079,7 @@
 					<p class="product-payment" title="Примерный платёж: 4 315 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 4 315 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий.">≈ 4 315 ₸ ×6</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="44">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/296503_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">79 890 ₸</p>
@@ -1093,7 +1094,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="45">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/298989_2.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">129 890 ₸</p>
@@ -1105,7 +1106,7 @@
 					<p class="product-payment" title="Примерный платёж: 14 432 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 14 432 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 14 432 ₸ ×9</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="46">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/297961_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">562 990 ₸</p>
@@ -1120,7 +1121,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="47">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/235696_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">264 990 ₸</p>
@@ -1132,7 +1133,7 @@
 					<p class="product-payment" title="Примерный платёж: 14 722 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 14 722 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 14 722 ₸ ×18</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="48">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/264781_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">324 990 ₸</p>
@@ -1147,7 +1148,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="49">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/300182_1a.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">369 490 ₸</p>
@@ -1159,7 +1160,7 @@
 					<p class="product-payment" title="Примерный платёж: 20 527 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 20 527 ₸ в месяц. Срок 18 мес. Расчёт от цены без комиссий.">≈ 20 527 ₸ ×18</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="50">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/igrovaya_konsol_retro_genesis_modern_wireless_300_igr_conskdn93_272808_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">21 990 ₸</p>
@@ -1174,7 +1175,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="51">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/302997_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">42 990 ₸</p>
@@ -1186,7 +1187,7 @@
 					<p class="product-payment" title="Примерный платёж: 7 165 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 7 165 ₸ в месяц. Срок 6 мес. Расчёт от цены без комиссий.">≈ 7 165 ₸ ×6</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="52">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/8797214048286.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">31 990 ₸</p>
@@ -1201,7 +1202,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="53">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/300137_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">14 990 ₸</p>
@@ -1213,7 +1214,7 @@
 					<p class="product-payment" title="Примерный платёж: 4 997 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 4 997 ₸ в месяц. Срок 3 мес. Расчёт от цены без комиссий.">≈ 4 997 ₸ ×3</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="54">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/286429_1a.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">31 990 ₸</p>
@@ -1228,7 +1229,7 @@
 		</div>
 
 		<div class="product-row">
-			<article class="product-card">
+			<article class="product-card" data-item="55">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/297115_1.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">114 990 ₸</p>
@@ -1240,7 +1241,7 @@
 					<p class="product-payment" title="Примерный платёж: 12 777 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий." aria-label="Примерный платёж: 12 777 ₸ в месяц. Срок 9 мес. Расчёт от цены без комиссий.">≈ 12 777 ₸ ×9</p>
 				</div>
 			</article>
-			<article class="product-card">
+			<article class="product-card" data-item="56">
 				<div class="product-img-wrap"><img src="https://api.technodom.kz/f3/api/v1/images/272/272/297176_1__1_.jpg" alt="" loading="lazy" decoding="async"></div>
 				<div class="product-info">
 					<p class="product-price">39 990 ₸</p>
@@ -1300,7 +1301,7 @@
 		<div class="p1"><p>Забыли код доступа?</p></div>
 
 		<div class="panel-box">
-			<div class="title" id="pin-title" role="status">Код доступа</div>
+			<div class="title">Код доступа</div>
 			
 			<div class="dots">
 				<span class="dot"></span>
@@ -1332,12 +1333,7 @@
 
 	<div class="bottom">
 
-	<button id="device-login" type="button" aria-label="Вход с Face ID">
-		<svg viewBox="0 0 48 48" aria-hidden="true">
-			<path d="M4 15V9Q4 4 9 4H15M33 4H39Q44 4 44 9V15M44 33V39Q44 44 39 44H33M15 44H9Q4 44 4 39V33M15 16V20M33 16V20M24 16V26Q24 28 21 28M16 33Q24 40 32 33"/>
-		</svg>
-        Face ID
-	</button>
+	<div aria-hidden="true"></div>
 
 	<div class="zero" onclick="press(0)">
 	0
@@ -1358,13 +1354,7 @@
 
 	
 
-	<dialog id="device-setup" aria-labelledby="device-heading">
-  <h2 id="device-heading">Настроить Face ID?</h2>
-  <p>Создайте ключ доступа для этого макета. При следующем входе нажмите Face ID и подтвердите вход на устройстве.</p>
-  <button type="button" id="device-create">Создать ключ доступа</button>
-  <button type="button" id="device-skip">Продолжить с PIN</button>
-  <p role="status"></p>
-</dialog>
+	
 	
 	<div id="loader" class="loader-overlay">
 		<div class="spinner"></div>
@@ -1839,8 +1829,8 @@
     </div>
   </dialog>
 
-	<script src="./script.js?v=98"></script>
-	<script src="./script2.js?v=81"></script>
+	<script src="./script.js?v=99"></script>
+	<script src="./script2.js?v=100"></script>
 
 	<script>
 	  // Регистрация Service Worker для работы как PWA на iPhone
